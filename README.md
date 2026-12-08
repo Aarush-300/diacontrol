@@ -25,6 +25,16 @@ python -m pytest ml/tests -q
 
 The trainer writes local model files and an evaluation report under `ml/artifacts/bristol/`. On six held-out participants, the CGM-only model warned 102 of 201 observed overnight lows (50.7%). Wrist heart rate and time alone warned 10 of 201 (5.0%). These research results apply to the study cohort. [Full evaluation](ml/artifacts/bristol/evaluation.json)
 
+## Train the CGM Trajectory Model (Manchester T1D-UOM + BrisT1D-Open)
+
+To train the causal 30-minute CGM hypoglycemia forecasting ensemble (`cgm_hypoglycemia_trajectory_v1`) across the local `ManchesterCSCoordinatedDiabetesStudy-V1.0.4` (`17` participants) and `33z5jc8fa6tob21ptrugzqog08.zip` (`20` participants) cohorts:
+
+```sh
+python -m ml.train_cgm
+```
+
+This runs 5-fold participant-grouped cross-validation over `474,878` all-day 15-minute windows (`37` participants) and exports the model bundle (`ml/artifacts/cgm/cgm_hypoglycemia_v1.joblib`), [evaluation report](ml/artifacts/cgm/evaluation.json), and [model card](ml/artifacts/cgm/cgm_hypoglycemia_v1.md). At the `balanced` operating point, 5-fold OOF evaluation achieved `98.29%` all-day accuracy (`98.66%` overnight), `0.9752` ROC-AUC, `0.6060` PR-AUC, and warned `4,141 / 4,810` (`86.1%`) eligible episodes before onset at `0.83` false alarms per 24h (`0.23` per 9h overnight). Requires live CGM input (`DISABLED_UNVALIDATED_OFFLINE_ONLY`).
+
 The legacy pipelines use [My Seizure Gauge](https://zenodo.org/records/17380899) and [HUPA-UCM](https://data.mendeley.com/datasets/3hbcscwz44/1). Dataset manifests are in [data/manifests](data/manifests). Raw recordings, training caches and local secrets belong outside Git. The ML tests compile the firmware parity runner when g++ is available. Two integration tests also require the optional legacy data.
 
 See the [hardware guide](docs/HARDWARE_WIRING_AND_POWER.md) and [deployment guide](docs/DEPLOYMENT_AND_PROVIDERS.md) for the band and backend. Use [the environment template](ops/.env.example) for local backend configuration.
