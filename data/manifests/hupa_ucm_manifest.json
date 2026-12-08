@@ -1,0 +1,292 @@
+{
+  "dataset": "HUPA-UCM Diabetes Dataset",
+  "version": "1",
+  "doi": "10.17632/3hbcscwz44.1",
+  "source_url": "https://data.mendeley.com/datasets/3hbcscwz44/1",
+  "reference_paper": "https://pubmed.ncbi.nlm.nih.gov/38948410/",
+  "license": "CC BY 4.0",
+  "attribution": "HUPA-UCM Diabetes Dataset, Mendeley Data, V1, DOI: 10.17632/3hbcscwz44.1 (CC BY 4.0).",
+  "generated_at_utc": "2026-12-05T17:48:55.629875+00:00",
+  "archive": {
+    "zip_path": "HUPA-UCM Diabetes Dataset.zip",
+    "extracted_dir": "data\\raw\\hupa_ucm\\v1\\HUPA-UCM Diabetes Dataset",
+    "present": true,
+    "size_bytes": 81460176,
+    "sha256": "db60753024508a3ccf8003858b65a610449ffb38bb6ff1cf5c9ff41bf0b44de3",
+    "md5": "ec85b0adf0cdb8323e4979832f9995b5",
+    "zip_inventory": {
+      "member_count": 5697,
+      "sample_members": [
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0004P.csv",
+          "size": 309348
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0006P.csv",
+          "size": 213457
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0007P.csv",
+          "size": 371751
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0009P.csv",
+          "size": 356416
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0005P.csv",
+          "size": 358712
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0011P.csv",
+          "size": 303513
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0003P.csv",
+          "size": 359903
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0001P.csv",
+          "size": 360458
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0010P.csv",
+          "size": 281983
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0002P.csv",
+          "size": 294858
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0014P.csv",
+          "size": 314109
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0015P.csv",
+          "size": 296381
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0016P.csv",
+          "size": 383590
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0017P.csv",
+          "size": 309028
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0018P.csv",
+          "size": 302156
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0021P.csv",
+          "size": 198863
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0020P.csv",
+          "size": 241144
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0024P.csv",
+          "size": 248359
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0019P.csv",
+          "size": 315725
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0023P.csv",
+          "size": 332365
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0022P.csv",
+          "size": 378037
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0025P.csv",
+          "size": 379238
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0028P.csv",
+          "size": 2193712
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0026P.csv",
+          "size": 3354069
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Preprocessed/HUPA0027P.csv",
+          "size": 14054763
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-13.csv",
+          "size": 41710
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-17.csv",
+          "size": 41691
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-18.csv",
+          "size": 41679
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-15.csv",
+          "size": 41717
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-19.csv",
+          "size": 41735
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-21.csv",
+          "size": 41686
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-16.csv",
+          "size": 41675
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-22.csv",
+          "size": 41634
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-20.csv",
+          "size": 41623
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-14.csv",
+          "size": 41653
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-23.csv",
+          "size": 41659
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-24.csv",
+          "size": 41681
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-25.csv",
+          "size": 41679
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-26.csv",
+          "size": 41637
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-27.csv",
+          "size": 41676
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-29.csv",
+          "size": 41776
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-07-01.csv",
+          "size": 41776
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-28.csv",
+          "size": 41755
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-07-02.csv",
+          "size": 41776
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-06-30.csv",
+          "size": 41776
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-07-03.csv",
+          "size": 41776
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_cals_2018-07-04.csv",
+          "size": 41776
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-13.csv",
+          "size": 97984
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-14.csv",
+          "size": 454860
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-15.csv",
+          "size": 445597
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-17.csv",
+          "size": 417946
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-16.csv",
+          "size": 453471
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-18.csv",
+          "size": 443460
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-19.csv",
+          "size": 410688
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-23.csv",
+          "size": 453012
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-22.csv",
+          "size": 444348
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-20.csv",
+          "size": 450991
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-21.csv",
+          "size": 446699
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-30.csv",
+          "size": 17
+        },
+        {
+          "name": "HUPA-UCM Diabetes Dataset/Raw_Data/HUPA0001P/fitbit/HUPA0001P_heart_2018-06-24.csv",
+          "size": 439794
+        }
+      ]
+    }
+  },
+  "preprocessed_participant_count": 25,
+  "raw_participant_ids": [
+    "HUPA0001P",
+    "HUPA0002P",
+    "HUPA0003P",
+    "HUPA0004P",
+    "HUPA0005P",
+    "HUPA0006P",
+    "HUPA0007P",
+    "HUPA0009P",
+    "HUPA0010P",
+    "HUPA0011P",
+    "HUPA0014P",
+    "HUPA0015P",
+    "HUPA0016P",
+    "HUPA0017P",
+    "HUPA0018P",
+    "HUPA0019P",
+    "HUPA0020P",
+    "HUPA0021P",
+    "HUPA0022P",
+    "HUPA0023P",
+    "HUPA0024P",
+    "HUPA0025P",
+    "HUPA0026P",
+    "HUPA0027P",
+    "HUPA0028P"
+  ],
+  "remote_metadata_checked": false
+}

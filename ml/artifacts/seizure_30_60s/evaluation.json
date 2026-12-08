@@ -1,0 +1,172 @@
+{
+  "selected": "boost_depth4",
+  "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+  "threshold": 0.7289782615128922,
+  "cadence_sec": 60,
+  "lead_seconds_inclusive": [
+    30,
+    60
+  ],
+  "training_rows": 300163,
+  "training_positive_windows": 163,
+  "calibration": {
+    "logistic": {
+      "windows": 596884,
+      "eligible_episodes": 45,
+      "warned": 0,
+      "episode_recall": 0.0,
+      "false_windows": 829,
+      "false_windows_per_24_scored_hours": 1.9999865970607353,
+      "precision": 0.0,
+      "accuracy": 0.9985340535179364,
+      "always_negative_accuracy": 0.9999229330992286,
+      "average_precision": 7.291524241679224e-05,
+      "roc_auc": 0.4884868255707579
+    },
+    "boost_depth2": {
+      "windows": 596884,
+      "eligible_episodes": 45,
+      "warned": 0,
+      "episode_recall": 0.0,
+      "false_windows": 829,
+      "false_windows_per_24_scored_hours": 1.9999865970607353,
+      "precision": 0.0,
+      "accuracy": 0.9985340535179364,
+      "always_negative_accuracy": 0.9999229330992286,
+      "average_precision": 0.0001048697465807567,
+      "roc_auc": 0.5435649313913309
+    },
+    "boost_depth4": {
+      "windows": 596884,
+      "eligible_episodes": 45,
+      "warned": 1,
+      "episode_recall": 0.022222222222222223,
+      "false_windows": 829,
+      "false_windows_per_24_scored_hours": 1.9999865970607353,
+      "precision": 0.0012048192771084338,
+      "accuracy": 0.9985357288853446,
+      "always_negative_accuracy": 0.9999229330992286,
+      "average_precision": 0.00016793435014613573,
+      "roc_auc": 0.5205924533887791
+    }
+  },
+  "test": {
+    "windows": 596887,
+    "eligible_episodes": 31,
+    "warned": 0,
+    "episode_recall": 0.0,
+    "false_windows": 957,
+    "false_windows_per_24_scored_hours": 2.308778713558848,
+    "precision": 0.0,
+    "accuracy": 0.9983413946023284,
+    "always_negative_accuracy": 0.9999447131534109,
+    "average_precision": 6.190378895499e-05,
+    "roc_auc": 0.5060405107954424
+  },
+  "per_patient": {
+    "1110": {
+      "windows": 59257,
+      "eligible_episodes": 0,
+      "warned": 0,
+      "episode_recall": null,
+      "false_windows": 58,
+      "false_windows_per_24_scored_hours": 1.409453735423663,
+      "precision": 0.0,
+      "accuracy": 0.9990212126837336,
+      "always_negative_accuracy": 1.0,
+      "average_precision": null,
+      "roc_auc": null
+    },
+    "1869": {
+      "windows": 53485,
+      "eligible_episodes": 1,
+      "warned": 0,
+      "episode_recall": 0.0,
+      "false_windows": 74,
+      "false_windows_per_24_scored_hours": 1.9923342993362625,
+      "precision": 0.0,
+      "accuracy": 0.9985977376834626,
+      "always_negative_accuracy": 0.9999813031691128,
+      "average_precision": 3.7232854270608387e-05,
+      "roc_auc": 0.4978498242465036
+    },
+    "1876": {
+      "windows": 54755,
+      "eligible_episodes": 2,
+      "warned": 0,
+      "episode_recall": 0.0,
+      "false_windows": 131,
+      "false_windows_per_24_scored_hours": 3.4451648251301252,
+      "precision": 0.0,
+      "accuracy": 0.9975709980823669,
+      "always_negative_accuracy": 0.999963473655374,
+      "average_precision": 3.8079771561188155e-05,
+      "roc_auc": 0.3004127627709897
+    },
+    "1904": {
+      "windows": 93050,
+      "eligible_episodes": 0,
+      "warned": 0,
+      "episode_recall": null,
+      "false_windows": 126,
+      "false_windows_per_24_scored_hours": 1.9499193981730252,
+      "precision": 0.0,
+      "accuracy": 0.9986458893068243,
+      "always_negative_accuracy": 1.0,
+      "average_precision": null,
+      "roc_auc": null
+    },
+    "1927": {
+      "windows": 90917,
+      "eligible_episodes": 0,
+      "warned": 0,
+      "episode_recall": null,
+      "false_windows": 110,
+      "false_windows_per_24_scored_hours": 1.7422484243870784,
+      "precision": 0.0,
+      "accuracy": 0.9987901052608423,
+      "always_negative_accuracy": 1.0,
+      "average_precision": null,
+      "roc_auc": null
+    },
+    "1965": {
+      "windows": 94614,
+      "eligible_episodes": 7,
+      "warned": 0,
+      "episode_recall": 0.0,
+      "false_windows": 243,
+      "false_windows_per_24_scored_hours": 3.6983955862768725,
+      "precision": 0.0,
+      "accuracy": 0.9973576849092101,
+      "always_negative_accuracy": 0.9999260151774578,
+      "average_precision": 9.164021378996968e-05,
+      "roc_auc": 0.4192380811447054
+    },
+    "1988": {
+      "windows": 77416,
+      "eligible_episodes": 15,
+      "warned": 0,
+      "episode_recall": 0.0,
+      "false_windows": 128,
+      "false_windows_per_24_scored_hours": 2.380903172470807,
+      "precision": 0.0,
+      "accuracy": 0.9981270021700941,
+      "always_negative_accuracy": 0.9997804071509765,
+      "average_precision": 0.0002459316203864587,
+      "roc_auc": 0.4782688330826588
+    },
+    "2002": {
+      "windows": 73393,
+      "eligible_episodes": 6,
+      "warned": 0,
+      "episode_recall": 0.0,
+      "false_windows": 87,
+      "false_windows_per_24_scored_hours": 1.7069747796111345,
+      "precision": 0.0,
+      "accuracy": 0.998732849181802,
+      "always_negative_accuracy": 0.9999182483343098,
+      "average_precision": 0.0002638154217714299,
+      "roc_auc": 0.7359545968632046
+    }
+  }
+}

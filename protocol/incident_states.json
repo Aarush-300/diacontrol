@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "cancel_window_ms": 30000,
+  "band_states": [
+    "IDLE",
+    "WARNING_ACTIVE",
+    "CANCELLED_LOCAL",
+    "ESCALATED_PENDING_PHONE",
+    "PHONE_RECEIPT_CONFIRMED",
+    "INTERRUPTED_TIME_UNCERTAIN"
+  ],
+  "band_transitions": [
+    {"from": "IDLE", "event": "THRESHOLD_CROSSED", "to": "WARNING_ACTIVE", "notes": "Assign monotonic incident_seq, start single 30000 ms monotonic timer, start bounded haptic sequence."},
+    {"from": "WARNING_ACTIVE", "event": "NEW_BUTTON_PRESS_BEFORE_DEADLINE", "to": "CANCELLED_LOCAL", "notes": "Requires rising/falling new press edge after warning start. Stops motor; creates no caregiver packet."},
+    {"from": "WARNING_ACTIVE", "event": "DEADLINE_EXPIRED", "to": "ESCALATED_PENDING_PHONE", "notes": "Persist to NVS before BLE indication. Stop initial warning vibration."},
+    {"from": "WARNING_ACTIVE", "event": "REBOOT_TIME_UNCERTAIN", "to": "INTERRUPTED_TIME_UNCERTAIN", "notes": "Clock untrusted across reboot; never silently discard or claim original deadline met."},
+    {"from": "ESCALATED_PENDING_PHONE", "event": "BLE_APP_RECEIPT_RECEIVED", "to": "PHONE_RECEIPT_CONFIRMED", "notes": "Confirmed only after phone commits Room transaction and writes application receipt."},
+    {"from": "ESCALATED_PENDING_PHONE", "event": "NEW_BUTTON_PRESS_AFTER_DEADLINE", "to": "ESCALATED_PENDING_PHONE", "notes": "Records late wearer update flag; never erases an escalation already persisted/sent."}
+  ],
+  "phone_outbox_states": [
+    "PHONE_PERSISTED",
+    "WAITING_NETWORK",
+    "SERVER_ACCEPTED",
+    "UPLOAD_REJECTED"
+  ],
+  "backend_incident_states": [
+    "SERVER_ACCEPTED",
+    "DELAYED_ACCEPTED",
+    "EXPIRED_STALE",
+    "CAREGIVER_ACKNOWLEDGED"
+  ],
+  "delivery_states": [
+    "QUEUED",
+    "SUPPRESSED_REVOKED",
+    "SUPPRESSED_EXPIRED",
+    "UNCONFIGURED_PROVIDER",
+    "PROVIDER_ACCEPTED",
+    "PROVIDER_DELIVERED",
+    "PROVIDER_FAILED",
+    "DELIVERY_UNKNOWN"
+  ],
+  "home_action_states": [
+    "NOT_CONFIGURED",
+    "BENIGN_DISPATCHED",
+    "BENIGN_FAILED",
+    "SUPPRESSED_STALE",
+    "ACCESS_REQUESTED",
+    "ACCESS_APPROVED",
+    "ACCESS_CONFIRMED",
+    "ACCESS_DENIED_OR_EXPIRED"
+  ]
+}

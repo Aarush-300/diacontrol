@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "sample_rate_hz": {
+    "imu_acquisition_hz": 50,
+    "ppg_acquisition_hz": 50,
+    "hr_cadence_hz": 1
+  },
+  "models": {
+    "seizure_forecast": {
+      "model_id": "seizure_forecast_wrist_v2",
+      "variant": "wrist_sensors_only",
+      "cadence_sec": 60,
+      "horizon_min_range": [1, 3],
+      "required_signals": ["optical_hr_1hz", "triaxial_acc_activity_1hz"],
+      "features": [
+        {"name": "hr_mean_1m", "unit": "bpm", "window_sec": 60, "causal": true},
+        {"name": "hr_std_1m", "unit": "bpm", "window_sec": 60, "causal": true},
+        {"name": "hr_mean_5m", "unit": "bpm", "window_sec": 300, "causal": true},
+        {"name": "hr_std_5m", "unit": "bpm", "window_sec": 300, "causal": true},
+        {"name": "hr_trend_5m", "unit": "bpm/min", "window_sec": 300, "causal": true},
+        {"name": "hr_mean_15m", "unit": "bpm", "window_sec": 900, "causal": true},
+        {"name": "hr_std_15m", "unit": "bpm", "window_sec": 900, "causal": true},
+        {"name": "hr_delta_1m_15m", "unit": "bpm", "window_sec": 900, "causal": true},
+        {"name": "acc_enmo_mean_1m", "unit": "g", "window_sec": 60, "causal": true},
+        {"name": "acc_enmo_mean_5m", "unit": "g", "window_sec": 300, "causal": true},
+        {"name": "acc_enmo_std_5m", "unit": "g", "window_sec": 300, "causal": true},
+        {"name": "acc_enmo_delta_1m_5m", "unit": "g", "window_sec": 300, "causal": true},
+        {"name": "valid_hr_coverage_15m", "unit": "ratio_0_1", "window_sec": 900, "causal": true}
+      ],
+      "min_valid_coverage": 0.70,
+      "min_hr_1m": 30,
+      "min_hr_5m": 150,
+      "min_acc_1m": 30,
+      "min_acc_5m": 150,
+      "prohibited_inputs": ["eeg", "future_samples", "labels"]
+    },
+    "nocturnal_low_glucose": {
+      "model_id": "nocturnal_low_glucose_wrist_hr_time_v2",
+      "variant": "wrist_hr_and_schedule_only",
+      "cadence_sec": 900,
+      "horizon_min": 30,
+      "target_threshold_mg_dl": 70.0,
+      "required_signals": ["optical_hr_1min", "configured_overnight_schedule"],
+      "features": [
+        {"name": "hr_mean_15m", "unit": "bpm", "window_sec": 900, "causal": true},
+        {"name": "hr_std_15m", "unit": "bpm", "window_sec": 900, "causal": true},
+        {"name": "hr_mean_30m", "unit": "bpm", "window_sec": 1800, "causal": true},
+        {"name": "hr_mean_60m", "unit": "bpm", "window_sec": 3600, "causal": true},
+        {"name": "hr_trend_30m", "unit": "bpm/15m", "window_sec": 1800, "causal": true},
+        {"name": "hr_delta_15m_60m", "unit": "bpm", "window_sec": 3600, "causal": true},
+        {"name": "valid_hr_coverage_60m", "unit": "ratio_0_1", "window_sec": 3600, "causal": true},
+        {"name": "overnight_sin_hour", "unit": "unitless", "window_sec": 0, "causal": true},
+        {"name": "overnight_cos_hour", "unit": "unitless", "window_sec": 0, "causal": true}
+      ],
+      "offline_comparator_only_features": [
+        {"name": "steps_sum_15m", "unit": "steps", "window_sec": 900, "causal": true},
+        {"name": "steps_sum_30m", "unit": "steps", "window_sec": 1800, "causal": true},
+        {"name": "steps_sum_60m", "unit": "steps", "window_sec": 3600, "causal": true}
+      ],
+      "min_valid_coverage": 0.65,
+      "min_hr_bins_15m": 5,
+      "min_hr_bins_30m": 10,
+      "min_samples_per_1m_hr_bin": 20,
+      "decouple_hr_minute_from_acc": true,
+      "prohibited_inputs": ["cgm_history", "insulin", "meals", "retrospective_sleep_stages", "future_samples", "uncalibrated_step_proxy"],
+      "disclaimer": "Risk pattern only; does not measure blood glucose or replace CGM."
+    }
+  }
+}

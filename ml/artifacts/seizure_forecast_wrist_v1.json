@@ -1,0 +1,664 @@
+{
+  "model_id": "seizure_forecast_wrist_v1",
+  "dataset": "My Seizure Gauge (Zenodo record 17380899, 8 Mayo wearable archives + 3 seizure-times-only)",
+  "variant": "wrist_sensors_only",
+  "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+  "requires_clinical_validation": true,
+  "intended_cohort": "Patients with refractory epilepsy wearing wrist PPG/ACC (retrospective Empatica E4 cohort)",
+  "cadence_sec": 60,
+  "horizon_min_range": [
+    1,
+    3
+  ],
+  "min_valid_hr_coverage_15m": 0.7,
+  "feature_names": [
+    "hr_mean_1m",
+    "hr_std_1m",
+    "hr_mean_5m",
+    "hr_std_5m",
+    "hr_trend_5m",
+    "hr_mean_15m",
+    "hr_std_15m",
+    "hr_delta_1m_15m",
+    "acc_enmo_mean_1m",
+    "acc_enmo_mean_5m",
+    "acc_enmo_std_5m",
+    "acc_enmo_delta_1m_5m",
+    "valid_hr_coverage_15m"
+  ],
+  "scaler_mean": [
+    77.07619,
+    2.518496,
+    77.075657,
+    6.41706,
+    0.000241,
+    77.081454,
+    8.673318,
+    -0.005265,
+    0.041595,
+    0.041593,
+    0.033869,
+    3e-06,
+    1.0
+  ],
+  "scaler_scale": [
+    18.385055,
+    2.717867,
+    16.680159,
+    5.676316,
+    3.917715,
+    15.336223,
+    6.403298,
+    11.287458,
+    0.051038,
+    0.046161,
+    0.035846,
+    0.024045,
+    1.0
+  ],
+  "weights": [
+    0.026942,
+    -0.035786,
+    -0.046596,
+    -0.011447,
+    -0.043115,
+    0.064613,
+    0.157785,
+    -0.043933,
+    0.012083,
+    0.027964,
+    0.03795,
+    -0.028012,
+    0.0
+  ],
+  "intercept": -0.025808,
+  "probability_threshold": 0.751634,
+  "dataset_summary": {
+    "wearable_participants": 8,
+    "seizure_times_only_participants": 3,
+    "total_eligible_minutes": 2986262,
+    "total_positive_horizon_bins": 950,
+    "base_positive_rate": 0.000318
+  },
+  "cross_participant_cv_comparison": {
+    "baseline_constant_rate": {
+      "threshold": 0.0004,
+      "total_minutes": 2986262,
+      "positive_horizon_bins": 950,
+      "bins_warned": 41,
+      "sensitivity": 0.0432,
+      "false_positives": 750983,
+      "false_alerts_per_monitored_day": 362.13,
+      "roc_auc": 0.3036949346103788,
+      "pr_auc": 0.0002477007120730028,
+      "usable_warning_minutes_range_after_45s_delay": [
+        0.25,
+        2.25
+      ],
+      "per_participant": {
+        "1110": {
+          "minutes": 296362,
+          "positive_horizon_bins": 19,
+          "bins_warned": 19,
+          "sensitivity": 1.0,
+          "false_alerts_per_day": 1439.908,
+          "roc_auc": 0.5
+        },
+        "1869": {
+          "minutes": 267503,
+          "positive_horizon_bins": 37,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.5
+        },
+        "1876": {
+          "minutes": 273855,
+          "positive_horizon_bins": 66,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.5
+        },
+        "1904": {
+          "minutes": 465327,
+          "positive_horizon_bins": 30,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.5
+        },
+        "1927": {
+          "minutes": 454662,
+          "positive_horizon_bins": 22,
+          "bins_warned": 22,
+          "sensitivity": 1.0,
+          "false_alerts_per_day": 1439.93,
+          "roc_auc": 0.5
+        },
+        "1965": {
+          "minutes": 473149,
+          "positive_horizon_bins": 409,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.5
+        },
+        "1988": {
+          "minutes": 387158,
+          "positive_horizon_bins": 289,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.5
+        },
+        "2002": {
+          "minutes": 368246,
+          "positive_horizon_bins": 78,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.5
+        }
+      }
+    },
+    "logreg_activity_only": {
+      "threshold": 0.6828,
+      "total_minutes": 2986262,
+      "positive_horizon_bins": 950,
+      "bins_warned": 3,
+      "sensitivity": 0.0032,
+      "false_positives": 4147,
+      "false_alerts_per_monitored_day": 2.0,
+      "roc_auc": 0.48294982233012823,
+      "pr_auc": 0.0003158041247731089,
+      "usable_warning_minutes_range_after_45s_delay": [
+        0.25,
+        2.25
+      ],
+      "per_participant": {
+        "1110": {
+          "minutes": 296362,
+          "positive_horizon_bins": 19,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.214,
+          "roc_auc": 0.46602336872439953
+        },
+        "1869": {
+          "minutes": 267503,
+          "positive_horizon_bins": 37,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.43133989649808485
+        },
+        "1876": {
+          "minutes": 273855,
+          "positive_horizon_bins": 66,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.394,
+          "roc_auc": 0.6715018156538817
+        },
+        "1904": {
+          "minutes": 465327,
+          "positive_horizon_bins": 30,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 3.704,
+          "roc_auc": 0.22578983602587882
+        },
+        "1927": {
+          "minutes": 454662,
+          "positive_horizon_bins": 22,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.516,
+          "roc_auc": 0.7258067821893046
+        },
+        "1965": {
+          "minutes": 473149,
+          "positive_horizon_bins": 409,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.079,
+          "roc_auc": 0.4313177260424143
+        },
+        "1988": {
+          "minutes": 387158,
+          "positive_horizon_bins": 289,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 1.815,
+          "roc_auc": 0.5208183539610222
+        },
+        "2002": {
+          "minutes": 368246,
+          "positive_horizon_bins": 78,
+          "bins_warned": 3,
+          "sensitivity": 0.0385,
+          "false_alerts_per_day": 8.423,
+          "roc_auc": 0.6837719430204383
+        }
+      }
+    },
+    "logreg_hr_only": {
+      "threshold": 0.7602,
+      "total_minutes": 2986262,
+      "positive_horizon_bins": 950,
+      "bins_warned": 0,
+      "sensitivity": 0.0,
+      "false_positives": 4147,
+      "false_alerts_per_monitored_day": 2.0,
+      "roc_auc": 0.5313076466238352,
+      "pr_auc": 0.0003349533722008112,
+      "usable_warning_minutes_range_after_45s_delay": [
+        0.25,
+        2.25
+      ],
+      "per_participant": {
+        "1110": {
+          "minutes": 296362,
+          "positive_horizon_bins": 19,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 1.866,
+          "roc_auc": 0.4460966905880934
+        },
+        "1869": {
+          "minutes": 267503,
+          "positive_horizon_bins": 37,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.355,
+          "roc_auc": 0.6168598140587104
+        },
+        "1876": {
+          "minutes": 273855,
+          "positive_horizon_bins": 66,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 2.03,
+          "roc_auc": 0.6605215617822041
+        },
+        "1904": {
+          "minutes": 465327,
+          "positive_horizon_bins": 30,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 3.559,
+          "roc_auc": 0.1839356009889024
+        },
+        "1927": {
+          "minutes": 454662,
+          "positive_horizon_bins": 22,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.611,
+          "roc_auc": 0.5835525210756163
+        },
+        "1965": {
+          "minutes": 473149,
+          "positive_horizon_bins": 409,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.475,
+          "roc_auc": 0.4929778595014881
+        },
+        "1988": {
+          "minutes": 387158,
+          "positive_horizon_bins": 289,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 4.686,
+          "roc_auc": 0.5343779942999223
+        },
+        "2002": {
+          "minutes": 368246,
+          "positive_horizon_bins": 78,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 2.159,
+          "roc_auc": 0.5906988044476909
+        }
+      }
+    },
+    "logreg_hr_plus_activity": {
+      "threshold": 0.7516,
+      "total_minutes": 2986262,
+      "positive_horizon_bins": 950,
+      "bins_warned": 1,
+      "sensitivity": 0.0011,
+      "false_positives": 4147,
+      "false_alerts_per_monitored_day": 2.0,
+      "roc_auc": 0.5033320837063878,
+      "pr_auc": 0.00031364357894080616,
+      "usable_warning_minutes_range_after_45s_delay": [
+        0.25,
+        2.25
+      ],
+      "per_participant": {
+        "1110": {
+          "minutes": 296362,
+          "positive_horizon_bins": 19,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 1.667,
+          "roc_auc": 0.4394261663715783
+        },
+        "1869": {
+          "minutes": 267503,
+          "positive_horizon_bins": 37,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.581,
+          "roc_auc": 0.5835055872724211
+        },
+        "1876": {
+          "minutes": 273855,
+          "positive_horizon_bins": 66,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 2.045,
+          "roc_auc": 0.6639899205725444
+        },
+        "1904": {
+          "minutes": 465327,
+          "positive_horizon_bins": 30,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 3.896,
+          "roc_auc": 0.18325141432962888
+        },
+        "1927": {
+          "minutes": 454662,
+          "positive_horizon_bins": 22,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.459,
+          "roc_auc": 0.6285543107033738
+        },
+        "1965": {
+          "minutes": 473149,
+          "positive_horizon_bins": 409,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.721,
+          "roc_auc": 0.47946460849939687
+        },
+        "1988": {
+          "minutes": 387158,
+          "positive_horizon_bins": 289,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 1.473,
+          "roc_auc": 0.49862571167456426
+        },
+        "2002": {
+          "minutes": 368246,
+          "positive_horizon_bins": 78,
+          "bins_warned": 1,
+          "sensitivity": 0.0128,
+          "false_alerts_per_day": 4.966,
+          "roc_auc": 0.6767794203760936
+        }
+      }
+    },
+    "tree_depth3_hr_plus_activity": {
+      "threshold": 0.6518,
+      "total_minutes": 2986262,
+      "positive_horizon_bins": 950,
+      "bins_warned": 4,
+      "sensitivity": 0.0042,
+      "false_positives": 69009,
+      "false_alerts_per_monitored_day": 33.277,
+      "roc_auc": 0.4741177155987293,
+      "pr_auc": 0.0003321671787966369,
+      "usable_warning_minutes_range_after_45s_delay": [
+        0.25,
+        2.25
+      ],
+      "per_participant": {
+        "1110": {
+          "minutes": 296362,
+          "positive_horizon_bins": 19,
+          "bins_warned": 2,
+          "sensitivity": 0.1053,
+          "false_alerts_per_day": 153.163,
+          "roc_auc": 0.4767608374151077
+        },
+        "1869": {
+          "minutes": 267503,
+          "positive_horizon_bins": 37,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.5348998640089845
+        },
+        "1876": {
+          "minutes": 273855,
+          "positive_horizon_bins": 66,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.6142331237824482
+        },
+        "1904": {
+          "minutes": 465327,
+          "positive_horizon_bins": 30,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.19105829180072087
+        },
+        "1927": {
+          "minutes": 454662,
+          "positive_horizon_bins": 22,
+          "bins_warned": 2,
+          "sensitivity": 0.0909,
+          "false_alerts_per_day": 115.146,
+          "roc_auc": 0.5212229856189912
+        },
+        "1965": {
+          "minutes": 473149,
+          "positive_horizon_bins": 409,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 0.0,
+          "roc_auc": 0.510563160218848
+        },
+        "1988": {
+          "minutes": 387158,
+          "positive_horizon_bins": 289,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 1.975,
+          "roc_auc": 0.5206901979578917
+        },
+        "2002": {
+          "minutes": 368246,
+          "positive_horizon_bins": 78,
+          "bins_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_day": 2.346,
+          "roc_auc": 0.603031489526242
+        }
+      }
+    }
+  },
+  "participant_inventories": [
+    {
+      "participant_id": "1110",
+      "has_wearable": true,
+      "session_count": 146,
+      "total_seizures": 31,
+      "seizures_in_session": 16,
+      "seizures_with_15m_history": 16,
+      "wearable_hours": 4985.87,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "1869",
+      "has_wearable": true,
+      "session_count": 182,
+      "total_seizures": 26,
+      "seizures_in_session": 20,
+      "seizures_with_15m_history": 20,
+      "wearable_hours": 4520.15,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "1876",
+      "has_wearable": true,
+      "session_count": 204,
+      "total_seizures": 44,
+      "seizures_in_session": 35,
+      "seizures_with_15m_history": 34,
+      "wearable_hours": 4639.9,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "1904",
+      "has_wearable": true,
+      "session_count": 220,
+      "total_seizures": 31,
+      "seizures_in_session": 20,
+      "seizures_with_15m_history": 20,
+      "wearable_hours": 7825.94,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "1927",
+      "has_wearable": true,
+      "session_count": 323,
+      "total_seizures": 11,
+      "seizures_in_session": 11,
+      "seizures_with_15m_history": 11,
+      "wearable_hours": 7677.4,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "1965",
+      "has_wearable": true,
+      "session_count": 366,
+      "total_seizures": 241,
+      "seizures_in_session": 210,
+      "seizures_with_15m_history": 203,
+      "wearable_hours": 8094.67,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "1988",
+      "has_wearable": true,
+      "session_count": 290,
+      "total_seizures": 197,
+      "seizures_in_session": 158,
+      "seizures_with_15m_history": 156,
+      "wearable_hours": 6612.21,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "2002",
+      "has_wearable": true,
+      "session_count": 339,
+      "total_seizures": 56,
+      "seizures_in_session": 40,
+      "seizures_with_15m_history": 40,
+      "wearable_hours": 6255.43,
+      "channels_present": [
+        "ACC.csv",
+        "BVP.csv",
+        "EDA.csv",
+        "HR.csv",
+        "IBI.csv",
+        "TEMP.csv"
+      ]
+    },
+    {
+      "participant_id": "1219",
+      "has_wearable": false,
+      "session_count": 0,
+      "total_seizures": 31,
+      "seizures_in_session": 0,
+      "seizures_with_15m_history": 0,
+      "wearable_hours": 0.0,
+      "channels_present": []
+    },
+    {
+      "participant_id": "1675",
+      "has_wearable": false,
+      "session_count": 0,
+      "total_seizures": 12,
+      "seizures_in_session": 0,
+      "seizures_with_15m_history": 0,
+      "wearable_hours": 0.0,
+      "channels_present": []
+    },
+    {
+      "participant_id": "1942",
+      "has_wearable": false,
+      "session_count": 0,
+      "total_seizures": 88,
+      "seizures_in_session": 0,
+      "seizures_with_15m_history": 0,
+      "wearable_hours": 0.0,
+      "channels_present": []
+    }
+  ],
+  "limitations": [
+    "Trained on Empatica E4 BVP-derived 1 Hz HR and 32 Hz ACC; transfer to XIAO MAX30102 + MPU6050 is unverified.",
+    "Short 1-3 minute forecast minus 30s cancel window and ~15s BLE/HTTPS relay leaves ~15-135s usable caregiver warning.",
+    "Autonomous medical escalation is disabled until clinical and hardware validation completes."
+  ],
+  "artifact_sha256": "f979490ce3a2b230cd126b5aca89bc2a1efac124de669cf2d16407d9e97aaead"
+}

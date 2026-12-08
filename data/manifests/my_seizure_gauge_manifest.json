@@ -1,0 +1,1763 @@
+{
+  "dataset": "My Seizure Gauge",
+  "zenodo_record_id": "17380899",
+  "source_url": "https://zenodo.org/records/17380899",
+  "reference_paper": "https://pubmed.ncbi.nlm.nih.gov/40411751/",
+  "source_license": "cc-by-4.0",
+  "generated_at_utc": "2026-12-05T17:48:55.323523+00:00",
+  "archives_expected": 9,
+  "archives_present": 9,
+  "archives": [
+    {
+      "filename": "SeizureTimesOnly.zip",
+      "zip_path": "SeizureTimesOnly.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\SeizureTimesOnly",
+      "present": true,
+      "size_bytes": 1328,
+      "sha256": "50a1ae8a884ed7187b27826786b769ff6ce4aa1823cb41b7281da6c5c707deaa",
+      "md5": "e1964dc7c7b73dc6109a149e7629a9d4",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 4,
+        "sample_members": [
+          {
+            "name": "SeizureTimesOnly/",
+            "size": 0
+          },
+          {
+            "name": "SeizureTimesOnly/1942.txt",
+            "size": 968
+          },
+          {
+            "name": "SeizureTimesOnly/1675.txt",
+            "size": 132
+          },
+          {
+            "name": "SeizureTimesOnly/1219.txt",
+            "size": 342
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_1869.zip",
+      "zip_path": "Mayo_1869.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_1869",
+      "present": true,
+      "size_bytes": 3267650706,
+      "sha256": "0dd039fc171306bbdd77e1140720b2a492444aaddade8db02e8dee25b54c3736",
+      "md5": "3246f7f811f968370b04235234d28dee",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 184,
+        "sample_members": [
+          {
+            "name": "Mayo_1869/",
+            "size": 0
+          },
+          {
+            "name": "Mayo_1869/1594773250_A029B4.zip",
+            "size": 16989643
+          },
+          {
+            "name": "Mayo_1869/1589763448_A029B4.zip",
+            "size": 17838249
+          },
+          {
+            "name": "Mayo_1869/1586915814_A029E3.zip",
+            "size": 17258850
+          },
+          {
+            "name": "Mayo_1869/1593996017_A029E3.zip",
+            "size": 16590606
+          },
+          {
+            "name": "Mayo_1869/1585914053_A025CF.zip",
+            "size": 11934407
+          },
+          {
+            "name": "Mayo_1869/1584934955_A029E3.zip",
+            "size": 14797668
+          },
+          {
+            "name": "Mayo_1869/1581303460_A025CF.zip",
+            "size": 16952538
+          },
+          {
+            "name": "Mayo_1869/1579920721_A025CF.zip",
+            "size": 17571887
+          },
+          {
+            "name": "Mayo_1869/1590712885_A029E3.zip",
+            "size": 17555076
+          },
+          {
+            "name": "Mayo_1869/1587000426_A025CF.zip",
+            "size": 18839586
+          },
+          {
+            "name": "Mayo_1869/1583720043_A029E3.zip",
+            "size": 16679257
+          },
+          {
+            "name": "Mayo_1869/1590799733_A029B4.zip",
+            "size": 17607997
+          },
+          {
+            "name": "Mayo_1869/1593650332_A029E3.zip",
+            "size": 17823315
+          },
+          {
+            "name": "Mayo_1869/1594081643_A029B4.zip",
+            "size": 16264961
+          },
+          {
+            "name": "Mayo_1869/1584411175_A029E3.zip",
+            "size": 16213844
+          },
+          {
+            "name": "Mayo_1869/1583636658_A025CF.zip",
+            "size": 15693378
+          },
+          {
+            "name": "Mayo_1869/1869.txt",
+            "size": 286
+          },
+          {
+            "name": "Mayo_1869/1591406722_A029E3.zip",
+            "size": 17363987
+          },
+          {
+            "name": "Mayo_1869/1591058344_A029E3.zip",
+            "size": 17961891
+          },
+          {
+            "name": "Mayo_1869/1578106829_A025CF.zip",
+            "size": 19064676
+          },
+          {
+            "name": "Mayo_1869/1583891648_A029E3.zip",
+            "size": 18403077
+          },
+          {
+            "name": "Mayo_1869/1592701915_A029B4.zip",
+            "size": 18224541
+          },
+          {
+            "name": "Mayo_1869/1593392284_A029B4.zip",
+            "size": 17936385
+          },
+          {
+            "name": "Mayo_1869/1581131208_A029E3.zip",
+            "size": 31998571
+          },
+          {
+            "name": "Mayo_1869/1579403061_A029E3.zip",
+            "size": 16770094
+          },
+          {
+            "name": "Mayo_1869/1584585572_A029E3.zip",
+            "size": 15887734
+          },
+          {
+            "name": "Mayo_1869/1588724339_A029B4.zip",
+            "size": 17025004
+          },
+          {
+            "name": "Mayo_1869/1589243153_A029B4.zip",
+            "size": 18143067
+          },
+          {
+            "name": "Mayo_1869/1593737504_A029B4.zip",
+            "size": 16900359
+          },
+          {
+            "name": "Mayo_1869/1591752264_A029E3.zip",
+            "size": 16367818
+          },
+          {
+            "name": "Mayo_1869/1589849519_A029E3.zip",
+            "size": 17532941
+          },
+          {
+            "name": "Mayo_1869/1594513472_A029E3.zip",
+            "size": 17205511
+          },
+          {
+            "name": "Mayo_1869/1580353862_A029E3.zip",
+            "size": 34214388
+          },
+          {
+            "name": "Mayo_1869/1585447475_A029E3.zip",
+            "size": 17079560
+          },
+          {
+            "name": "Mayo_1869/1589509102_A029E3.zip",
+            "size": 16646268
+          },
+          {
+            "name": "Mayo_1869/1587605467_A029E3.zip",
+            "size": 17419047
+          },
+          {
+            "name": "Mayo_1869/1586881647_A025CF.zip",
+            "size": 7187254
+          },
+          {
+            "name": "Mayo_1869/1587517795_A025CF.zip",
+            "size": 18502831
+          },
+          {
+            "name": "Mayo_1869/1586490074_A029E3.zip",
+            "size": 14927749
+          },
+          {
+            "name": "Mayo_1869/1579230131_A029E3.zip",
+            "size": 18180342
+          },
+          {
+            "name": "Mayo_1869/1586655943_A029E3.zip",
+            "size": 17828257
+          },
+          {
+            "name": "Mayo_1869/1589157514_A029E3.zip",
+            "size": 16803327
+          },
+          {
+            "name": "Mayo_1869/1578626163_A025CF.zip",
+            "size": 16899360
+          },
+          {
+            "name": "Mayo_1869/1582857784_A025CF.zip",
+            "size": 25200824
+          },
+          {
+            "name": "Mayo_1869/1587092820_A029E3.zip",
+            "size": 16106603
+          },
+          {
+            "name": "Mayo_1869/1592614875_A029E3.zip",
+            "size": 18455009
+          },
+          {
+            "name": "Mayo_1869/1580094083_A025CF.zip",
+            "size": 17301649
+          },
+          {
+            "name": "Mayo_1869/1594168839_A029E3.zip",
+            "size": 17475526
+          },
+          {
+            "name": "Mayo_1869/1581556120_A025CF.zip",
+            "size": 30727599
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_1110.zip",
+      "zip_path": "Mayo_1110.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_1110",
+      "present": true,
+      "size_bytes": 3780354793,
+      "sha256": "c0035f1e796e3a5956be5517d3d413030f77d2d4e95b09c6e986e5e529079273",
+      "md5": "d833a1979f753bb6896d01fbfba1ea53",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 148,
+        "sample_members": [
+          {
+            "name": "Empatica_Chronic/",
+            "size": 0
+          },
+          {
+            "name": "Empatica_Chronic/1612795172_A02294.zip",
+            "size": 28058351
+          },
+          {
+            "name": "Empatica_Chronic/1609293789_A01EEC.zip",
+            "size": 28561941
+          },
+          {
+            "name": "Empatica_Chronic/1605016391_A01EEC.zip",
+            "size": 31415477
+          },
+          {
+            "name": "Empatica_Chronic/1600794961_A02294.zip",
+            "size": 6589494
+          },
+          {
+            "name": "Empatica_Chronic/1614034398_A01EEC.zip",
+            "size": 8581251
+          },
+          {
+            "name": "Empatica_Chronic/1612460525_A02294.zip",
+            "size": 29331628
+          },
+          {
+            "name": "Empatica_Chronic/1618509531_A02294.zip",
+            "size": 28768582
+          },
+          {
+            "name": "Empatica_Chronic/1608207623_A02294.zip",
+            "size": 30404446
+          },
+          {
+            "name": "Empatica_Chronic/1577842029_A01EE3.zip",
+            "size": 13275118
+          },
+          {
+            "name": "Empatica_Chronic/1612317509_A01EEC.zip",
+            "size": 28086977
+          },
+          {
+            "name": "Empatica_Chronic/1599586620_A02294.zip",
+            "size": 23998267
+          },
+          {
+            "name": "Empatica_Chronic/1614363972_A02294.zip",
+            "size": 27436353
+          },
+          {
+            "name": "Empatica_Chronic/1598496197_A01EEC.zip",
+            "size": 27079722
+          },
+          {
+            "name": "Empatica_Chronic/1578287656_A01EE3.zip",
+            "size": 15988
+          },
+          {
+            "name": "Empatica_Chronic/1598838906_A01EE3.zip",
+            "size": 17889130
+          },
+          {
+            "name": "Empatica_Chronic/1608036317_A01EEC.zip",
+            "size": 31597285
+          },
+          {
+            "name": "Empatica_Chronic/1600480019_A02294.zip",
+            "size": 38925
+          },
+          {
+            "name": "Empatica_Chronic/1601951571_A01EEC.zip",
+            "size": 31819021
+          },
+          {
+            "name": "Empatica_Chronic/1616545959_A01EEC.zip",
+            "size": 25352778
+          },
+          {
+            "name": "Empatica_Chronic/1603474555_A02294.zip",
+            "size": 32127395
+          },
+          {
+            "name": "Empatica_Chronic/1604339855_A02294.zip",
+            "size": 7011563
+          },
+          {
+            "name": "Empatica_Chronic/1606573076_A01EEC.zip",
+            "size": 29101200
+          },
+          {
+            "name": "Empatica_Chronic/1600977166_A01EEC.zip",
+            "size": 6291
+          },
+          {
+            "name": "Empatica_Chronic/1613236836_A02294.zip",
+            "size": 27149975
+          },
+          {
+            "name": "Empatica_Chronic/1607525532_A02294.zip",
+            "size": 32601045
+          },
+          {
+            "name": "Empatica_Chronic/1605884038_A01EEC.zip",
+            "size": 31299610
+          },
+          {
+            "name": "Empatica_Chronic/1611326858_A01EEC.zip",
+            "size": 1805716
+          },
+          {
+            "name": "Empatica_Chronic/1600545932_A01EEC.zip",
+            "size": 31931399
+          },
+          {
+            "name": "Empatica_Chronic/1610296047_A01EEC.zip",
+            "size": 30256852
+          },
+          {
+            "name": "Empatica_Chronic/1607866573_A02294.zip",
+            "size": 32495269
+          },
+          {
+            "name": "Empatica_Chronic/1611147922_A02294.zip",
+            "size": 29053360
+          },
+          {
+            "name": "Empatica_Chronic/1617152416_A01EEC.zip",
+            "size": 25620587
+          },
+          {
+            "name": "Empatica_Chronic/1612620831_A01EEC.zip",
+            "size": 29924974
+          },
+          {
+            "name": "Empatica_Chronic/1610631664_A01EEC.zip",
+            "size": 30950677
+          },
+          {
+            "name": "Empatica_Chronic/1601136093_A01EEC.zip",
+            "size": 17874556
+          },
+          {
+            "name": "Empatica_Chronic/1614216534_A01EEC.zip",
+            "size": 26988170
+          },
+          {
+            "name": "Empatica_Chronic/1605649075_A01EEC.zip",
+            "size": 16636565
+          },
+          {
+            "name": "Empatica_Chronic/1602953282_A01EEC.zip",
+            "size": 31703302
+          },
+          {
+            "name": "Empatica_Chronic/1600218019_A01EEC.zip",
+            "size": 17771943
+          },
+          {
+            "name": "Empatica_Chronic/1614688723_A02294.zip",
+            "size": 27954812
+          },
+          {
+            "name": "Empatica_Chronic/1609964089_A01EEC.zip",
+            "size": 27581098
+          },
+          {
+            "name": "Empatica_Chronic/1606079873_A02294.zip",
+            "size": 29828521
+          },
+          {
+            "name": "Empatica_Chronic/1610470515_A02294.zip",
+            "size": 28659966
+          },
+          {
+            "name": "Empatica_Chronic/1612963443_A01EEC.zip",
+            "size": 29096290
+          },
+          {
+            "name": "Empatica_Chronic/1598106612_A01EE3.zip",
+            "size": 1137672
+          },
+          {
+            "name": "Empatica_Chronic/1604369723_A01EEC.zip",
+            "size": 31768234
+          },
+          {
+            "name": "Empatica_Chronic/1614963943_A02294.zip",
+            "size": 27830632
+          },
+          {
+            "name": "Empatica_Chronic/1608812335_A02294.zip",
+            "size": 30845130
+          },
+          {
+            "name": "Empatica_Chronic/1618366185_A01EEC.zip",
+            "size": 26409646
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_1876.zip",
+      "zip_path": "Mayo_1876.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_1876",
+      "present": true,
+      "size_bytes": 3770594324,
+      "sha256": "608c88e72ebfc602376deedba859a7fe814a241fcb5d1e91db626565a5555f29",
+      "md5": "331be6ae928010c8bcdc0566268d4a3e",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 206,
+        "sample_members": [
+          {
+            "name": "Mayo_1876/",
+            "size": 0
+          },
+          {
+            "name": "Mayo_1876/1587434530_A02535.zip",
+            "size": 19950114
+          },
+          {
+            "name": "Mayo_1876/1587608551_A02535.zip",
+            "size": 17281632
+          },
+          {
+            "name": "Mayo_1876/1583899214_A02535.zip",
+            "size": 19926915
+          },
+          {
+            "name": "Mayo_1876/1578325883_A02535.zip",
+            "size": 28423009
+          },
+          {
+            "name": "Mayo_1876/1587866015_A029FA.zip",
+            "size": 20001256
+          },
+          {
+            "name": "Mayo_1876/1587953655_A02535.zip",
+            "size": 19394881
+          },
+          {
+            "name": "Mayo_1876/1593830421_A02535.zip",
+            "size": 18636038
+          },
+          {
+            "name": "Mayo_1876/1585797838_A029FA.zip",
+            "size": 16372980
+          },
+          {
+            "name": "Mayo_1876/1590027429_A02535.zip",
+            "size": 20652043
+          },
+          {
+            "name": "Mayo_1876/1589505019_A02535.zip",
+            "size": 21396003
+          },
+          {
+            "name": "Mayo_1876/1583118516_A029FA.zip",
+            "size": 20430800
+          },
+          {
+            "name": "Mayo_1876/1584329327_A029FA.zip",
+            "size": 39282451
+          },
+          {
+            "name": "Mayo_1876/1589164052_A02535.zip",
+            "size": 18853975
+          },
+          {
+            "name": "Mayo_1876/1587350695_A029FA.zip",
+            "size": 18670961
+          },
+          {
+            "name": "Mayo_1876/1588997608_A02535.zip",
+            "size": 17592042
+          },
+          {
+            "name": "Mayo_1876/1586577023_A02535.zip",
+            "size": 17691941
+          },
+          {
+            "name": "Mayo_1876/1580528307_A029FA.zip",
+            "size": 19508603
+          },
+          {
+            "name": "Mayo_1876/1581560976_A029FA.zip",
+            "size": 16507351
+          },
+          {
+            "name": "Mayo_1876/1581171517_A02535.zip",
+            "size": 10173722
+          },
+          {
+            "name": "Mayo_1876/1587523682_A029FA.zip",
+            "size": 7124
+          },
+          {
+            "name": "Mayo_1876/1596333999_A02535.zip",
+            "size": 16082129
+          },
+          {
+            "name": "Mayo_1876/1584931760_A029FA.zip",
+            "size": 18027327
+          },
+          {
+            "name": "Mayo_1876/1586052902_A02535.zip",
+            "size": 19506159
+          },
+          {
+            "name": "Mayo_1876/1589077476_A029FA.zip",
+            "size": 20344169
+          },
+          {
+            "name": "Mayo_1876/1597497230_A025CF.zip",
+            "size": 38203070
+          },
+          {
+            "name": "Mayo_1876/1585534031_A02535.zip",
+            "size": 20299814
+          },
+          {
+            "name": "Mayo_1876/1583723708_A02535.zip",
+            "size": 20339064
+          },
+          {
+            "name": "Mayo_1876/1583377647_A02535.zip",
+            "size": 20291388
+          },
+          {
+            "name": "Mayo_1876/1596540004_A02535.zip",
+            "size": 16124074
+          },
+          {
+            "name": "Mayo_1876/1593609037_A029FA.zip",
+            "size": 11102926
+          },
+          {
+            "name": "Mayo_1876/1597355754_A025CF.zip",
+            "size": 5302290
+          },
+          {
+            "name": "Mayo_1876/1578665811_A029FA.zip",
+            "size": 11890414
+          },
+          {
+            "name": "Mayo_1876/1585710822_A02535.zip",
+            "size": 19996082
+          },
+          {
+            "name": "Mayo_1876/1593914621_A029FA.zip",
+            "size": 19863124
+          },
+          {
+            "name": "Mayo_1876/1598183260_A025CF.zip",
+            "size": 31993454
+          },
+          {
+            "name": "Mayo_1876/1596804246_A025CF.zip",
+            "size": 12343137
+          },
+          {
+            "name": "Mayo_1876/1583557237_A02535.zip",
+            "size": 18129090
+          },
+          {
+            "name": "Mayo_1876/1588643350_A02535.zip",
+            "size": 20301545
+          },
+          {
+            "name": "Mayo_1876/1587088014_A02535.zip",
+            "size": 19553498
+          },
+          {
+            "name": "Mayo_1876/1580615959_A02535.zip",
+            "size": 19037274
+          },
+          {
+            "name": "Mayo_1876/1590120719_A029FA.zip",
+            "size": 14648618
+          },
+          {
+            "name": "Mayo_1876/1591753553_A029FA.zip",
+            "size": 38047117
+          },
+          {
+            "name": "Mayo_1876/1581741813_A029FA.zip",
+            "size": 18893861
+          },
+          {
+            "name": "Mayo_1876/1581213160_A029FA.zip",
+            "size": 20908718
+          },
+          {
+            "name": "Mayo_1876/1586910348_A02535.zip",
+            "size": 20206562
+          },
+          {
+            "name": "Mayo_1876/1596625868_A025CF.zip",
+            "size": 13882871
+          },
+          {
+            "name": "Mayo_1876/1583809063_A029FA.zip",
+            "size": 20811232
+          },
+          {
+            "name": "Mayo_1876/1596109475_A02535.zip",
+            "size": 36683175
+          },
+          {
+            "name": "Mayo_1876/1594950839_A02535.zip",
+            "size": 15864166
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_1904.zip",
+      "zip_path": "Mayo_1904.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_1904",
+      "present": true,
+      "size_bytes": 6021226102,
+      "sha256": "f343081c0ff346ccfb67ae7c0c64fb9585fed905cdd6825c69236eba948d6078",
+      "md5": "e9ec4f352f03366295d348b7d8841288",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 222,
+        "sample_members": [
+          {
+            "name": "Mayo_1904/",
+            "size": 0
+          },
+          {
+            "name": "Mayo_1904/1593261583_A01BFB.zip",
+            "size": 31193633
+          },
+          {
+            "name": "Mayo_1904/1580363704_A01BFB.zip",
+            "size": 33514981
+          },
+          {
+            "name": "Mayo_1904/1596458955_A01BFB.zip",
+            "size": 28549375
+          },
+          {
+            "name": "Mayo_1904/1589058106_A02848.zip",
+            "size": 26616026
+          },
+          {
+            "name": "Mayo_1904/1597554755_A01BFB.zip",
+            "size": 28846342
+          },
+          {
+            "name": "Mayo_1904/1606778398_A02848.zip",
+            "size": 22287287
+          },
+          {
+            "name": "Mayo_1904/1605314477_A01BFB.zip",
+            "size": 26070875
+          },
+          {
+            "name": "Mayo_1904/1602969718_A01BFB.zip",
+            "size": 27944890
+          },
+          {
+            "name": "Mayo_1904/1588025814_A01BFB.zip",
+            "size": 31453282
+          },
+          {
+            "name": "Mayo_1904/1595736161_A01BFB.zip",
+            "size": 28376516
+          },
+          {
+            "name": "Mayo_1904/1587877834_A02848.zip",
+            "size": 26922184
+          },
+          {
+            "name": "Mayo_1904/1609090738_A01BFB.zip",
+            "size": 25656384
+          },
+          {
+            "name": "Mayo_1904/1599025768_A02848.zip",
+            "size": 24073939
+          },
+          {
+            "name": "Mayo_1904/1594136999_A01BFB.zip",
+            "size": 29481017
+          },
+          {
+            "name": "Mayo_1904/1591579393_A01BFB.zip",
+            "size": 28942975
+          },
+          {
+            "name": "Mayo_1904/1579699503_A01BFB.zip",
+            "size": 33139715
+          },
+          {
+            "name": "Mayo_1904/1589801804_A01BFB.zip",
+            "size": 31613174
+          },
+          {
+            "name": "Mayo_1904/1607408223_A01BFB.zip",
+            "size": 25985958
+          },
+          {
+            "name": "Mayo_1904/1609218461_A02848.zip",
+            "size": 21251729
+          },
+          {
+            "name": "Mayo_1904/1600990297_A01BFB.zip",
+            "size": 26458712
+          },
+          {
+            "name": "Mayo_1904/1580529333_A02848.zip",
+            "size": 29349759
+          },
+          {
+            "name": "Mayo_1904/1608125010_A01BFB.zip",
+            "size": 25839880
+          },
+          {
+            "name": "Mayo_1904/1609566468_A01BFB.zip",
+            "size": 7866348
+          },
+          {
+            "name": "Mayo_1904/1596863801_A02848.zip",
+            "size": 24281376
+          },
+          {
+            "name": "Mayo_1904/1593405122_A02848.zip",
+            "size": 26817570
+          },
+          {
+            "name": "Mayo_1904/1591123996_A02848.zip",
+            "size": 27230951
+          },
+          {
+            "name": "Mayo_1904/1603498812_A01BFB.zip",
+            "size": 27282136
+          },
+          {
+            "name": "Mayo_1904/1598461669_A02848.zip",
+            "size": 25558277
+          },
+          {
+            "name": "Mayo_1904/1593544186_A01BFB.zip",
+            "size": 29233318
+          },
+          {
+            "name": "Mayo_1904/1607058874_A02848.zip",
+            "size": 21291344
+          },
+          {
+            "name": "Mayo_1904/1588309543_A01BFB.zip",
+            "size": 31105184
+          },
+          {
+            "name": "Mayo_1904/1585371847_A01BFB.zip",
+            "size": 30977167
+          },
+          {
+            "name": "Mayo_1904/1596988315_A01BFB.zip",
+            "size": 29632254
+          },
+          {
+            "name": "Mayo_1904/1604521036_A01BFB.zip",
+            "size": 27277777
+          },
+          {
+            "name": "Mayo_1904/1588912308_A01BFB.zip",
+            "size": 29923344
+          },
+          {
+            "name": "Mayo_1904/1590368550_A01BFB.zip",
+            "size": 30498841
+          },
+          {
+            "name": "Mayo_1904/1582777048_A01BFB.zip",
+            "size": 31992152
+          },
+          {
+            "name": "Mayo_1904/1586437809_A02848.zip",
+            "size": 16167595
+          },
+          {
+            "name": "Mayo_1904/1579010909_A01BFB.zip",
+            "size": 33839161
+          },
+          {
+            "name": "Mayo_1904/1602715296_A01BFB.zip",
+            "size": 28321723
+          },
+          {
+            "name": "Mayo_1904/1588782239_A02848.zip",
+            "size": 27945709
+          },
+          {
+            "name": "Mayo_1904/1598883162_A01BFB.zip",
+            "size": 28991955
+          },
+          {
+            "name": "Mayo_1904/1598313979_A01BFB.zip",
+            "size": 26849857
+          },
+          {
+            "name": "Mayo_1904/1581427108_A02848.zip",
+            "size": 31095487
+          },
+          {
+            "name": "Mayo_1904/1603226599_A01BFB.zip",
+            "size": 27827305
+          },
+          {
+            "name": "Mayo_1904/1602335798_A02848.zip",
+            "size": 24900416
+          },
+          {
+            "name": "Mayo_1904/1598023758_A01BFB.zip",
+            "size": 29876533
+          },
+          {
+            "name": "Mayo_1904/1602077637_A02848.zip",
+            "size": 25968425
+          },
+          {
+            "name": "Mayo_1904/1584854304_A02848.zip",
+            "size": 28013025
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_1927.zip",
+      "zip_path": "Mayo_1927.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_1927",
+      "present": true,
+      "size_bytes": 5922077661,
+      "sha256": "1b7f7ba0af692d53c7b9608e2f00d7021ce7467cc7192a8623e3f466b646081a",
+      "md5": "6f835293c48ae0e33d8072abbdabbe2c",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 325,
+        "sample_members": [
+          {
+            "name": "Mayo_1927/",
+            "size": 0
+          },
+          {
+            "name": "Mayo_1927/1579702201_A025CF.zip",
+            "size": 28195403
+          },
+          {
+            "name": "Mayo_1927/1590073529_A01EE3.zip",
+            "size": 16422582
+          },
+          {
+            "name": "Mayo_1927/1604414222_A01EE3.zip",
+            "size": 19982433
+          },
+          {
+            "name": "Mayo_1927/1578452924_A01EE3.zip",
+            "size": 16764436
+          },
+          {
+            "name": "Mayo_1927/1596627047_A01EEC.zip",
+            "size": 13462814
+          },
+          {
+            "name": "Mayo_1927/1582299092_A025CF.zip",
+            "size": 18654862
+          },
+          {
+            "name": "Mayo_1927/1605802607_A029CA.zip",
+            "size": 16576510
+          },
+          {
+            "name": "Mayo_1927/1605447783_A01EE3.zip",
+            "size": 17992777
+          },
+          {
+            "name": "Mayo_1927/1582811773_A025CF.zip",
+            "size": 19602907
+          },
+          {
+            "name": "Mayo_1927/1594138634_A01EE3.zip",
+            "size": 14462184
+          },
+          {
+            "name": "Mayo_1927/1587556464_A01EEC.zip",
+            "size": 5789574
+          },
+          {
+            "name": "Mayo_1927/1591391759_A01EEC.zip",
+            "size": 16227028
+          },
+          {
+            "name": "Mayo_1927/1588253055_A01EE3.zip",
+            "size": 21989387
+          },
+          {
+            "name": "Mayo_1927/1579317186_000000.zip",
+            "size": 17862785
+          },
+          {
+            "name": "Mayo_1927/1583955021_A01EE3.zip",
+            "size": 18036186
+          },
+          {
+            "name": "Mayo_1927/1603733179_A01EE3.zip",
+            "size": 16626676
+          },
+          {
+            "name": "Mayo_1927/1607696373_A01EE3.zip",
+            "size": 17315820
+          },
+          {
+            "name": "Mayo_1927/1605899904_A01EE3.zip",
+            "size": 9645263
+          },
+          {
+            "name": "Mayo_1927/1608264286_A01EE3.zip",
+            "size": 16371156
+          },
+          {
+            "name": "Mayo_1927/1587917238_A01EE3.zip",
+            "size": 18016876
+          },
+          {
+            "name": "Mayo_1927/1597546730_A01EE3.zip",
+            "size": 16265100
+          },
+          {
+            "name": "Mayo_1927/1606498167_A01EE3.zip",
+            "size": 19699281
+          },
+          {
+            "name": "Mayo_1927/1585923469_A025CF.zip",
+            "size": 28657098
+          },
+          {
+            "name": "Mayo_1927/1601474901_A01EE3.zip",
+            "size": 20492159
+          },
+          {
+            "name": "Mayo_1927/1608077926_A01EE3.zip",
+            "size": 21749235
+          },
+          {
+            "name": "Mayo_1927/1592449847_A01EEC.zip",
+            "size": 11194564
+          },
+          {
+            "name": "Mayo_1927/1594378778_A01EEC.zip",
+            "size": 7853138
+          },
+          {
+            "name": "Mayo_1927/1579575047_A01EE3.zip",
+            "size": 26497105
+          },
+          {
+            "name": "Mayo_1927/1586632005_A01EE3.zip",
+            "size": 14144108
+          },
+          {
+            "name": "Mayo_1927/1595228728_A01EE3.zip",
+            "size": 23296577
+          },
+          {
+            "name": "Mayo_1927/1599394846_A01EEC.zip",
+            "size": 18215305
+          },
+          {
+            "name": "Mayo_1927/1606141210_A01EE3.zip",
+            "size": 18867955
+          },
+          {
+            "name": "Mayo_1927/1589112421_A01EEC.zip",
+            "size": 20833957
+          },
+          {
+            "name": "Mayo_1927/1600093659_A01EE3.zip",
+            "size": 13267659
+          },
+          {
+            "name": "Mayo_1927/1594722288_A01EEC.zip",
+            "size": 21863114
+          },
+          {
+            "name": "Mayo_1927/1608001653_A029CA.zip",
+            "size": 11910094
+          },
+          {
+            "name": "Mayo_1927/1579487538_A025CF.zip",
+            "size": 18426864
+          },
+          {
+            "name": "Mayo_1927/1606782575_A01EE3.zip",
+            "size": 20261315
+          },
+          {
+            "name": "Mayo_1927/1607485754_A01EE3.zip",
+            "size": 19433867
+          },
+          {
+            "name": "Mayo_1927/1578795347_000000.zip",
+            "size": 19871666
+          },
+          {
+            "name": "Mayo_1927/1588351006_A01EEC.zip",
+            "size": 17355750
+          },
+          {
+            "name": "Mayo_1927/1594206697_A01EEC.zip",
+            "size": 19907943
+          },
+          {
+            "name": "Mayo_1927/1607777952_A029CA.zip",
+            "size": 13335384
+          },
+          {
+            "name": "Mayo_1927/1597980889_A01EE3.zip",
+            "size": 8879148
+          },
+          {
+            "name": "Mayo_1927/1578618447_000000.zip",
+            "size": 18724981
+          },
+          {
+            "name": "Mayo_1927/1581406353_A025CF.zip",
+            "size": 5903813
+          },
+          {
+            "name": "Mayo_1927/1593462590_A01EE3.zip",
+            "size": 20115842
+          },
+          {
+            "name": "Mayo_1927/1583680526_A025CF.zip",
+            "size": 21306907
+          },
+          {
+            "name": "Mayo_1927/1586902524_A01EE3.zip",
+            "size": 27952404
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_1965.zip",
+      "zip_path": "Mayo_1965.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_1965",
+      "present": true,
+      "size_bytes": 6888541242,
+      "sha256": "c093099cc84ceed3d9ccaad77150487fb365ca189b8388ad1178cb6b4e33c038",
+      "md5": "dbd6f19123edc774ab5496cbd56588e3",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 368,
+        "sample_members": [
+          {
+            "name": "Mayo_1965/",
+            "size": 0
+          },
+          {
+            "name": "Mayo_1965/1587461793_A025A1.zip",
+            "size": 16460666
+          },
+          {
+            "name": "Mayo_1965/1605252452_A025E5.zip",
+            "size": 21290206
+          },
+          {
+            "name": "Mayo_1965/1593335019_A025F0.zip",
+            "size": 20484522
+          },
+          {
+            "name": "Mayo_1965/1602343565_A025F0.zip",
+            "size": 13729639
+          },
+          {
+            "name": "Mayo_1965/1598169432_A025F0.zip",
+            "size": 18970486
+          },
+          {
+            "name": "Mayo_1965/1589789830_A025A1.zip",
+            "size": 20285839
+          },
+          {
+            "name": "Mayo_1965/1586770111_A025A1.zip",
+            "size": 18274153
+          },
+          {
+            "name": "Mayo_1965/1601443529_A025F0.zip",
+            "size": 14628880
+          },
+          {
+            "name": "Mayo_1965/1579930573_A025F0.zip",
+            "size": 22061283
+          },
+          {
+            "name": "Mayo_1965/1595835288_A025A1.zip",
+            "size": 19181078
+          },
+          {
+            "name": "Mayo_1965/1602770073_A025F0.zip",
+            "size": 9306704
+          },
+          {
+            "name": "Mayo_1965/1583473469_A025A1.zip",
+            "size": 16571601
+          },
+          {
+            "name": "Mayo_1965/1602173799_A025F0.zip",
+            "size": 8830672
+          },
+          {
+            "name": "Mayo_1965/1592556161_A025A1.zip",
+            "size": 20372604
+          },
+          {
+            "name": "Mayo_1965/1590564680_A025F0.zip",
+            "size": 20148641
+          },
+          {
+            "name": "Mayo_1965/1604095093_A025E5.zip",
+            "size": 5949422
+          },
+          {
+            "name": "Mayo_1965/1597389408_A025A1.zip",
+            "size": 18687538
+          },
+          {
+            "name": "Mayo_1965/1599112423_A025A1.zip",
+            "size": 19684402
+          },
+          {
+            "name": "Mayo_1965/1591944257_A025A1.zip",
+            "size": 28796953
+          },
+          {
+            "name": "Mayo_1965/1584953835_A025F0.zip",
+            "size": 18009594
+          },
+          {
+            "name": "Mayo_1965/1585121612_A025F0.zip",
+            "size": 21919121
+          },
+          {
+            "name": "Mayo_1965/1580882619_A025A1.zip",
+            "size": 21094183
+          },
+          {
+            "name": "Mayo_1965/1584084718_A025F0.zip",
+            "size": 21335530
+          },
+          {
+            "name": "Mayo_1965/1606979303_A025E5.zip",
+            "size": 13614823
+          },
+          {
+            "name": "Mayo_1965/1605941803_A025E5.zip",
+            "size": 20046026
+          },
+          {
+            "name": "Mayo_1965/1600673258_A025F0.zip",
+            "size": 19508637
+          },
+          {
+            "name": "Mayo_1965/1587535197_A025F0.zip",
+            "size": 22140465
+          },
+          {
+            "name": "Mayo_1965/1597292948_A025F0.zip",
+            "size": 21670199
+          },
+          {
+            "name": "Mayo_1965/1579412989_A025F0.zip",
+            "size": 20640650
+          },
+          {
+            "name": "Mayo_1965/1582349882_A025F0.zip",
+            "size": 21572164
+          },
+          {
+            "name": "Mayo_1965/1590830169_A025A1.zip",
+            "size": 20300980
+          },
+          {
+            "name": "Mayo_1965/1606457983_A025E5.zip",
+            "size": 21908080
+          },
+          {
+            "name": "Mayo_1965/1605770909_A025E5.zip",
+            "size": 18062557
+          },
+          {
+            "name": "Mayo_1965/1592374925_A025A1.zip",
+            "size": 23948885
+          },
+          {
+            "name": "Mayo_1965/1587195314_A025F0.zip",
+            "size": 18855323
+          },
+          {
+            "name": "Mayo_1965/1587114949_A025A1.zip",
+            "size": 18301682
+          },
+          {
+            "name": "Mayo_1965/1602809687_A025E5.zip",
+            "size": 8755427
+          },
+          {
+            "name": "Mayo_1965/1600845508_A025F0.zip",
+            "size": 19177166
+          },
+          {
+            "name": "Mayo_1965/1584692114_A025A1.zip",
+            "size": 19328764
+          },
+          {
+            "name": "Mayo_1965/1581580795_A025A1.zip",
+            "size": 18889730
+          },
+          {
+            "name": "Mayo_1965/1579502836_A025A1.zip",
+            "size": 18408591
+          },
+          {
+            "name": "Mayo_1965/1580272831_A025F0.zip",
+            "size": 23074718
+          },
+          {
+            "name": "Mayo_1965/1608886766_A025E5.zip",
+            "size": 14768646
+          },
+          {
+            "name": "Mayo_1965/1604559806_A025E5.zip",
+            "size": 21162197
+          },
+          {
+            "name": "Mayo_1965/1598341599_A025F0.zip",
+            "size": 18584968
+          },
+          {
+            "name": "Mayo_1965/1601701179_A025A1.zip",
+            "size": 19078766
+          },
+          {
+            "name": "Mayo_1965/1586682894_A025F0.zip",
+            "size": 19966680
+          },
+          {
+            "name": "Mayo_1965/1604904838_A025E5.zip",
+            "size": 20553983
+          },
+          {
+            "name": "Mayo_1965/1581059788_A025A1.zip",
+            "size": 19454823
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_1988.zip",
+      "zip_path": "Mayo_1988.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_1988",
+      "present": true,
+      "size_bytes": 4948245809,
+      "sha256": "0916a47956b8bfc947928e2b707f09139ddbaa26a0797c49bd91af917f770f56",
+      "md5": "453a239c233df387cf71be7ee50cc220",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 292,
+        "sample_members": [
+          {
+            "name": "Mayo_1988/",
+            "size": 0
+          },
+          {
+            "name": "Mayo_1988/1606732643_A0182C.zip",
+            "size": 19537322
+          },
+          {
+            "name": "Mayo_1988/1608723697_A0182C.zip",
+            "size": 3664900
+          },
+          {
+            "name": "Mayo_1988/1589033964_A0182C.zip",
+            "size": 18057267
+          },
+          {
+            "name": "Mayo_1988/1589371404_A0182C.zip",
+            "size": 17836778
+          },
+          {
+            "name": "Mayo_1988/1605443358_A023DD.zip",
+            "size": 17627722
+          },
+          {
+            "name": "Mayo_1988/1581168793_A0182C.zip",
+            "size": 17401784
+          },
+          {
+            "name": "Mayo_1988/1602591580_A023DD.zip",
+            "size": 17210557
+          },
+          {
+            "name": "Mayo_1988/1603970438_A0182C.zip",
+            "size": 17878763
+          },
+          {
+            "name": "Mayo_1988/1592916509_A029CD.zip",
+            "size": 16898723
+          },
+          {
+            "name": "Mayo_1988/1594563192_A029CD.zip",
+            "size": 7614747
+          },
+          {
+            "name": "Mayo_1988/1588184454_A0182C.zip",
+            "size": 20839171
+          },
+          {
+            "name": "Mayo_1988/1588013082_A0182C.zip",
+            "size": 17599390
+          },
+          {
+            "name": "Mayo_1988/1585586311_A0182C.zip",
+            "size": 17485285
+          },
+          {
+            "name": "Mayo_1988/1604745682_A023DD.zip",
+            "size": 19119096
+          },
+          {
+            "name": "Mayo_1988/1603882287_A023DD.zip",
+            "size": 17903681
+          },
+          {
+            "name": "Mayo_1988/1600602770_A023DD.zip",
+            "size": 17599537
+          },
+          {
+            "name": "Mayo_1988/1604149953_A0182C.zip",
+            "size": 17146351
+          },
+          {
+            "name": "Mayo_1988/1593865833_A0182C.zip",
+            "size": 18055180
+          },
+          {
+            "name": "Mayo_1988/1594384881_A0182C.zip",
+            "size": 17337287
+          },
+          {
+            "name": "Mayo_1988/1606135624_A023DD.zip",
+            "size": 18310709
+          },
+          {
+            "name": "Mayo_1988/1608119978_A0182C.zip",
+            "size": 17161769
+          },
+          {
+            "name": "Mayo_1988/1598611638_A0182C.zip",
+            "size": 18758464
+          },
+          {
+            "name": "Mayo_1988/1586550166_A0182C.zip",
+            "size": 14870315
+          },
+          {
+            "name": "Mayo_1988/1596885658_A0182C.zip",
+            "size": 18510656
+          },
+          {
+            "name": "Mayo_1988/1597230131_A0182C.zip",
+            "size": 16729860
+          },
+          {
+            "name": "Mayo_1988/1582550667_A0182C.zip",
+            "size": 18063211
+          },
+          {
+            "name": "Mayo_1988/1599038136_A023DD.zip",
+            "size": 21380654
+          },
+          {
+            "name": "Mayo_1988/1591883324_A0182C.zip",
+            "size": 16444178
+          },
+          {
+            "name": "Mayo_1988/1599999433_A0182C.zip",
+            "size": 17507571
+          },
+          {
+            "name": "Mayo_1988/1579871924_A0182C.zip",
+            "size": 8824355
+          },
+          {
+            "name": "Mayo_1988/1583768264_A0182C.zip",
+            "size": 24647166
+          },
+          {
+            "name": "Mayo_1988/1587135706_A0182C.zip",
+            "size": 17104741
+          },
+          {
+            "name": "Mayo_1988/1593688600_A0182C.zip",
+            "size": 17621804
+          },
+          {
+            "name": "Mayo_1988/1588518668_A0182C.zip",
+            "size": 20366870
+          },
+          {
+            "name": "Mayo_1988/1605784938_A023DD.zip",
+            "size": 18179862
+          },
+          {
+            "name": "Mayo_1988/1592313477_A029CD.zip",
+            "size": 18001794
+          },
+          {
+            "name": "Mayo_1988/1591447271_A029CD.zip",
+            "size": 13879841
+          },
+          {
+            "name": "Mayo_1988/1594897652_A0182C.zip",
+            "size": 16741932
+          },
+          {
+            "name": "Mayo_1988/1601031503_A0182C.zip",
+            "size": 18696737
+          },
+          {
+            "name": "Mayo_1988/1578658711_A0182C.zip",
+            "size": 18166434
+          },
+          {
+            "name": "Mayo_1988/1591789074_A029CD.zip",
+            "size": 19334522
+          },
+          {
+            "name": "Mayo_1988/1598356818_A023DD.zip",
+            "size": 17372493
+          },
+          {
+            "name": "Mayo_1988/1598705521_A023DD.zip",
+            "size": 17934712
+          },
+          {
+            "name": "Mayo_1988/1607512754_A023DD.zip",
+            "size": 18309054
+          },
+          {
+            "name": "Mayo_1988/1608986471_A0182C.zip",
+            "size": 16962802
+          },
+          {
+            "name": "Mayo_1988/1594643329_A029CD.zip",
+            "size": 17991666
+          },
+          {
+            "name": "Mayo_1988/1581339830_A0182C.zip",
+            "size": 19467156
+          },
+          {
+            "name": "Mayo_1988/1603626789_A0182C.zip",
+            "size": 18279454
+          },
+          {
+            "name": "Mayo_1988/1608897094_A023DD.zip",
+            "size": 18748152
+          }
+        ]
+      }
+    },
+    {
+      "filename": "Mayo_2002.zip",
+      "zip_path": "Mayo_2002.zip",
+      "extracted_dir": "data\\raw\\my_seizure_gauge\\17380899\\Mayo_2002",
+      "present": true,
+      "size_bytes": 4483698587,
+      "sha256": "d3d6da10e0ec224ba06baea6c9efaa48ba1fb474c86e2ff4a37e9f9260ac3bb1",
+      "md5": "752bd702bb465cd1c81a226a81d5f3a1",
+      "remote_md5_match": true,
+      "zip_inventory": {
+        "member_count": 341,
+        "sample_members": [
+          {
+            "name": "Mayo_2002/",
+            "size": 0
+          },
+          {
+            "name": "Mayo_2002/1608043186_A029E3.zip",
+            "size": 9721160
+          },
+          {
+            "name": "Mayo_2002/1593500883_A02A26.zip",
+            "size": 15393400
+          },
+          {
+            "name": "Mayo_2002/1602305752_A029E3.zip",
+            "size": 17531956
+          },
+          {
+            "name": "Mayo_2002/1585801978_A01C1E.zip",
+            "size": 16348205
+          },
+          {
+            "name": "Mayo_2002/1580705361_A025C5.zip",
+            "size": 17046542
+          },
+          {
+            "name": "Mayo_2002/1581047820_A025C5.zip",
+            "size": 16977570
+          },
+          {
+            "name": "Mayo_2002/1594901474_A02A26.zip",
+            "size": 11770119
+          },
+          {
+            "name": "Mayo_2002/1605237508_A029E3.zip",
+            "size": 16935159
+          },
+          {
+            "name": "Mayo_2002/1584590283_A01C1E.zip",
+            "size": 17355560
+          },
+          {
+            "name": "Mayo_2002/1596865721_A025C5.zip",
+            "size": 15603959
+          },
+          {
+            "name": "Mayo_2002/1587614429_A025C5.zip",
+            "size": 18210307
+          },
+          {
+            "name": "Mayo_2002/1606192473_A025C5.zip",
+            "size": 2516767
+          },
+          {
+            "name": "Mayo_2002/1601111523_A029E3.zip",
+            "size": 15199581
+          },
+          {
+            "name": "Mayo_2002/1608986873_A029E3.zip",
+            "size": 11950597
+          },
+          {
+            "name": "Mayo_2002/1605755558_A025C5.zip",
+            "size": 3786483
+          },
+          {
+            "name": "Mayo_2002/1592627527_A025C5.zip",
+            "size": 17061959
+          },
+          {
+            "name": "Mayo_2002/1598950251_A025C5.zip",
+            "size": 14062448
+          },
+          {
+            "name": "Mayo_2002/1595046248_A02A26.zip",
+            "size": 18071440
+          },
+          {
+            "name": "Mayo_2002/1597227671_A025C5.zip",
+            "size": 12573246
+          },
+          {
+            "name": "Mayo_2002/1597837535_A02A26.zip",
+            "size": 11658509
+          },
+          {
+            "name": "Mayo_2002/1586765965_A025C5.zip",
+            "size": 18105025
+          },
+          {
+            "name": "Mayo_2002/1596523734_A025C5.zip",
+            "size": 15884405
+          },
+          {
+            "name": "Mayo_2002/1603338437_A029E3.zip",
+            "size": 16778586
+          },
+          {
+            "name": "Mayo_2002/1584424145_A01C1E.zip",
+            "size": 15483143
+          },
+          {
+            "name": "Mayo_2002/1607777938_A025C5.zip",
+            "size": 1499042
+          },
+          {
+            "name": "Mayo_2002/1601620836_A029E3.zip",
+            "size": 15799096
+          },
+          {
+            "name": "Mayo_2002/1581307049_A01C1E.zip",
+            "size": 12781075
+          },
+          {
+            "name": "Mayo_2002/1598858310_A02A26.zip",
+            "size": 18151372
+          },
+          {
+            "name": "Mayo_2002/1607227245_A01D9B.zip",
+            "size": 19314415
+          },
+          {
+            "name": "Mayo_2002/1601703027_A025C5.zip",
+            "size": 12112292
+          },
+          {
+            "name": "Mayo_2002/1606710840_A025C5.zip",
+            "size": 1765430
+          },
+          {
+            "name": "Mayo_2002/1604593480_A029E3.zip",
+            "size": 8547635
+          },
+          {
+            "name": "Mayo_2002/1599018802_A02A26.zip",
+            "size": 15636903
+          },
+          {
+            "name": "Mayo_2002/1580007666_A025C5.zip",
+            "size": 19133212
+          },
+          {
+            "name": "Mayo_2002/1578455098_A025C5.zip",
+            "size": 18061610
+          },
+          {
+            "name": "Mayo_2002/1607691981_A029E3 (1).zip",
+            "size": 12118961
+          },
+          {
+            "name": "Mayo_2002/1600750031_A029E3.zip",
+            "size": 21786005
+          },
+          {
+            "name": "Mayo_2002/1604031010_A029E3.zip",
+            "size": 16588488
+          },
+          {
+            "name": "Mayo_2002/1579408544_000000.zip",
+            "size": 15885726
+          },
+          {
+            "name": "Mayo_2002/1606447649_A025C5.zip",
+            "size": 2221866
+          },
+          {
+            "name": "Mayo_2002/1591416177_A025C5.zip",
+            "size": 15696387
+          },
+          {
+            "name": "Mayo_2002/1601785857_A029E3.zip",
+            "size": 17720064
+          },
+          {
+            "name": "Mayo_2002/1599626238_A025C5.zip",
+            "size": 14610882
+          },
+          {
+            "name": "Mayo_2002/1599275929_A025C5.zip",
+            "size": 14907760
+          },
+          {
+            "name": "Mayo_2002/1587184637_A01C1E.zip",
+            "size": 16968560
+          },
+          {
+            "name": "Mayo_2002/1589190516_A025C5.zip",
+            "size": 14473448
+          },
+          {
+            "name": "Mayo_2002/1598262137_A025C5.zip",
+            "size": 14640641
+          },
+          {
+            "name": "Mayo_2002/1604635643_A025C5.zip",
+            "size": 6663186
+          },
+          {
+            "name": "Mayo_2002/1578951693_A01C1E.zip",
+            "size": 4220552
+          }
+        ]
+      }
+    }
+  ]
+}

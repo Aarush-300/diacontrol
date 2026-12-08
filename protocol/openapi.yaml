@@ -1,0 +1,144 @@
+openapi: 3.1.0
+info:
+  title: DiaControl Closed-Loop Wearable API
+  version: 1.0.0
+  description: >
+    Backend API for the XIAO ESP32-S3 Seizure & Nocturnal Low-Glucose Predictive Wristband.
+    Enforces durable incident idempotency, patient-to-caregiver ACLs, per-channel outbox
+    delivery, provider callback verification, and separated home-access approval.
+servers:
+  - url: https://api.diacontrol.example.com
+paths:
+  /v1/auth/register:
+    post:
+      summary: Register a patient or caregiver account
+      responses:
+        "201":
+          description: Created
+  /v1/auth/login:
+    post:
+      summary: Authenticate account and return bearer JWT
+      responses:
+        "200":
+          description: Token pair
+  /v1/devices/enroll:
+    post:
+      summary: Bind a wristband enrollment to the authenticated patient account
+      responses:
+        "201":
+          description: Enrollment active with enrollment_id and enrollment_epoch
+  /v1/devices/{device_id}/revoke:
+    post:
+      summary: Revoke a lost or replaced wristband enrollment
+      parameters:
+        - name: device_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Revoked
+  /v1/incidents:
+    post:
+      summary: Ingest an escalated band incident idempotently (enrollment_id + incident_seq)
+      responses:
+        "201":
+          description: Incident stored and outbox delivery jobs created
+        "200":
+          description: Duplicate idempotency key; existing server_incident_id returned
+  /v1/incidents/{incident_id}/location:
+    patch:
+      summary: Attach or update fresher phone location fix without emitting duplicate alerts
+      parameters:
+        - name: incident_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Location updated or ignored if stale/unauthorized
+  /v1/incidents/{incident_id}:
+    get:
+      summary: Fetch minimal incident details for authorized patient or caregiver
+      parameters:
+        - name: incident_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Incident details and location age
+  /v1/incidents/{incident_id}/ack:
+    post:
+      summary: Record authenticated caregiver acknowledgment
+      parameters:
+        - name: incident_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Caregiver acknowledgment recorded
+  /v1/caregivers/invite:
+    post:
+      summary: Invite or enroll a caregiver with explicit channel consent and priority
+      responses:
+        "201":
+          description: Caregiver grant created
+  /v1/caregivers/{grant_id}:
+    delete:
+      summary: Revoke caregiver access and suppress unsent queued delivery jobs
+      parameters:
+        - name: grant_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Revoked and unsent jobs suppressed
+  /v1/patients/settings:
+    get:
+      summary: Get patient gateway settings, overnight window, and home webhook policy
+      responses:
+        "200":
+          description: Settings
+    put:
+      summary: Update patient gateway settings, overnight window, and allowlisted home webhooks
+      responses:
+        "200":
+          description: Updated
+  /v1/home-access/{request_id}/approve:
+    post:
+      summary: Fresh authenticated caregiver/homeowner approval to unlock a named door
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Access approval recorded and forwarded to lock provider
+  /v1/webhooks/twilio-status:
+    post:
+      summary: Signed Twilio SMS/WhatsApp delivery status callback
+      responses:
+        "200":
+          description: Status reconciled
+  /v1/webhooks/fcm-status:
+    post:
+      summary: Signed FCM status/token feedback webhook
+      responses:
+        "200":
+          description: Status reconciled
+  /v1/health:
+    get:
+      summary: Service and provider readiness health report
+      responses:
+        "200":
+          description: Health and provider availability

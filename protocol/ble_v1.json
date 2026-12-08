@@ -1,0 +1,169 @@
+{
+  "protocol_version": 2,
+  "min_supported_protocol_version": 2,
+  "protocol_name": "diacontrol-ble-v2",
+  "advertising": {
+    "include_medical_details": false,
+    "local_name_prefix": "DCBand-",
+    "manufacturer_company_id": "0xFFFF",
+    "service_uuid": "d1a00001-7e57-4c6f-9b8a-000100000001"
+  },
+  "gatt_service": {
+    "uuid": "d1a00001-7e57-4c6f-9b8a-000100000001",
+    "characteristics": {
+      "capabilities_status": {
+        "uuid": "d1a00002-7e57-4c6f-9b8a-000100000001",
+        "properties": ["READ", "NOTIFY"],
+        "encryption_required": true,
+        "payload_bytes": 32
+      },
+      "incident_indicate": {
+        "uuid": "d1a00003-7e57-4c6f-9b8a-000100000001",
+        "properties": ["INDICATE"],
+        "encryption_required": true,
+        "v1_payload_bytes": 20,
+        "companion_payload_bytes": 28
+      },
+      "receipt_control": {
+        "uuid": "d1a00004-7e57-4c6f-9b8a-000100000001",
+        "properties": ["WRITE"],
+        "encryption_required": true,
+        "payload_bytes": 16
+      },
+      "provisioning_time_config": {
+        "uuid": "d1a00005-7e57-4c6f-9b8a-000100000001",
+        "properties": ["READ", "WRITE", "NOTIFY"],
+        "encryption_required": true,
+        "min_att_mtu_payload_bytes": 40,
+        "bind_payload_bytes": 38,
+        "auth_payload_bytes": 38,
+        "time_sync_payload_bytes": 16,
+        "result_notify_bytes": 24
+      }
+    }
+  },
+  "endianness": "little",
+  "incident_v1_packet": {
+    "size_bytes": 20,
+    "fields": [
+      {"name": "protocol_version", "offset": 0, "size": 1, "type": "uint8", "value": 2},
+      {"name": "packet_type", "offset": 1, "size": 1, "type": "uint8", "enum": "PacketType"},
+      {"name": "incident_seq", "offset": 2, "size": 8, "type": "uint64"},
+      {"name": "onset_unix_sec", "offset": 10, "size": 4, "type": "uint32", "note": "0 if clock unavailable"},
+      {"name": "condition_flags", "offset": 14, "size": 1, "type": "uint8", "bitmask": "ConditionFlags"},
+      {"name": "clock_delay_flags", "offset": 15, "size": 1, "type": "uint8", "bitmask": "ClockDelayFlags"},
+      {"name": "model_set_revision", "offset": 16, "size": 2, "type": "uint16"},
+      {"name": "reserved", "offset": 18, "size": 2, "type": "uint16", "value": 0}
+    ]
+  },
+  "incident_companion_packet": {
+    "size_bytes": 28,
+    "fields": [
+      {"name": "protocol_version", "offset": 0, "size": 1, "type": "uint8", "value": 2},
+      {"name": "packet_type", "offset": 1, "size": 1, "type": "uint8", "value": 2},
+      {"name": "incident_seq", "offset": 2, "size": 8, "type": "uint64"},
+      {"name": "offline_age_sec", "offset": 10, "size": 4, "type": "uint32"},
+      {"name": "episode_id", "offset": 14, "size": 4, "type": "uint32"},
+      {"name": "seizure_offset_sec", "offset": 18, "size": 2, "type": "int16"},
+      {"name": "hypo_offset_sec", "offset": 20, "size": 2, "type": "int16"},
+      {"name": "seizure_score_q15", "offset": 22, "size": 2, "type": "uint16"},
+      {"name": "hypo_score_q15", "offset": 24, "size": 2, "type": "uint16"},
+      {"name": "reserved", "offset": 26, "size": 2, "type": "uint16", "value": 0}
+    ]
+  },
+  "receipt_packet": {
+    "size_bytes": 16,
+    "fields": [
+      {"name": "protocol_version", "offset": 0, "size": 1, "type": "uint8", "value": 2},
+      {"name": "packet_type", "offset": 1, "size": 1, "type": "uint8", "value": 16},
+      {"name": "incident_seq", "offset": 2, "size": 8, "type": "uint64"},
+      {"name": "receipt_status", "offset": 10, "size": 1, "type": "uint8", "enum": "ReceiptStatus"},
+      {"name": "ack_flags", "offset": 11, "size": 1, "type": "uint8"},
+      {"name": "phone_rx_unix_sec", "offset": 12, "size": 4, "type": "uint32"}
+    ]
+  },
+  "provisioning_result_packet": {
+    "size_bytes": 24,
+    "fields": [
+      {"name": "protocol_version", "offset": 0, "size": 1, "type": "uint8", "value": 2},
+      {"name": "op_code", "offset": 1, "size": 1, "type": "uint8", "value": 128},
+      {"name": "for_op", "offset": 2, "size": 1, "type": "uint8", "enum": "ProvisioningOp"},
+      {"name": "result_code", "offset": 3, "size": 1, "type": "uint8", "enum": "ProvisioningResult"},
+      {"name": "enrollment_epoch", "offset": 4, "size": 4, "type": "uint32"},
+      {"name": "fresh_challenge_nonce", "offset": 8, "size": 16, "type": "bytes"}
+    ]
+  },
+  "enums": {
+    "PacketType": {
+      "INCIDENT_V1": 1,
+      "INCIDENT_COMPANION_V1": 2,
+      "WEARER_LATE_UPDATE_V1": 3,
+      "APP_RECEIPT_V1": 16,
+      "CONTROL_QUERY_PENDING": 17
+    },
+    "ProvisioningOp": {
+      "BIND_FIRST": 1,
+      "AUTH_SESSION": 2,
+      "SYNC_TIME_SCHEDULE": 3,
+      "REPLACE_ENROLLMENT": 4,
+      "RESULT_NOTIFY": 128
+    },
+    "ProvisioningResult": {
+      "OK": 0,
+      "ERR_UNSUPPORTED_VERSION": 1,
+      "ERR_ALREADY_ENROLLED": 2,
+      "ERR_PHYSICAL_CONFIRM_REQUIRED": 3,
+      "ERR_AUTH_FAILED": 4,
+      "ERR_NOT_ENROLLED": 5,
+      "ERR_MALFORMED": 6,
+      "ERR_EPOCH_MISMATCH": 7
+    },
+    "ConditionFlags": {
+      "SEIZURE_RISK": 1,
+      "NOCTURNAL_HYPO_RISK": 2,
+      "DUAL_EPISODE_MERGED": 4,
+      "DIAGNOSTIC_TEST_DISABLED": 128
+    },
+    "ClockDelayFlags": {
+      "CLOCK_TRUSTED": 1,
+      "DELAYED_RELAY": 2,
+      "TIME_UNCERTAIN_RECOVERY": 4,
+      "QUEUE_DEGRADED": 8,
+      "LATE_WEARER_CANCEL_AFTER_DEADLINE": 16
+    },
+    "ReceiptStatus": {
+      "PERSISTED_NEW": 1,
+      "PERSISTED_DUPLICATE": 2,
+      "REJECTED_UNSUPPORTED_VERSION": 129,
+      "REJECTED_INVALID_AUTH": 130,
+      "REJECTED_MALFORMED": 131
+    },
+    "CapabilityFlags": {
+      "IMU_READY": 1,
+      "PPG_READY": 2,
+      "MOTOR_READY": 4,
+      "BUTTON_READY": 8,
+      "BATTERY_TELEMETRY_PRESENT": 16,
+      "SEIZURE_MODEL_ENABLED": 32,
+      "HYPO_MODEL_ENABLED": 64,
+      "AUTONOMOUS_ESCALATION_ENABLED": 128
+    },
+    "SensorQualityFlags": {
+      "OK": 0,
+      "POOR_SKIN_CONTACT": 1,
+      "OPTICAL_SATURATION": 2,
+      "EXCESSIVE_MOTION": 4,
+      "FIFO_OVERRUN": 8,
+      "HAPTIC_INTERFERENCE": 16,
+      "STALE_CLOCK": 32,
+      "MISSING_SAMPLES": 64,
+      "SENSOR_OFFLINE": 128
+    }
+  },
+  "deduplication_key": "enrollment_id + ':' + str(incident_seq)",
+  "freshness_policy": {
+    "max_urgent_age_sec": 900,
+    "max_accept_age_sec": 86400,
+    "home_action_max_age_sec": 300
+  }
+}

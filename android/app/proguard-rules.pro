@@ -1,0 +1,3 @@
+-keep class com.diacontrol.wearable.protocol.** { *; }
+-keep class com.diacontrol.wearable.data.** { *; }
+-dontwarn okhttp3.**

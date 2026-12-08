@@ -1,0 +1,1588 @@
+{
+  "model_id": "nocturnal_low_glucose_wrist_v1",
+  "dataset": "HUPA-UCM Diabetes Dataset v1 (DOI: 10.17632/3hbcscwz44.1, CC BY 4.0)",
+  "variant": "wrist_sensors_only",
+  "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+  "requires_clinical_validation": true,
+  "intended_cohort": "Adults with Type 1 Diabetes (retrospective Fitbit Ionic + FreeStyle Libre 2 cohort)",
+  "cadence_sec": 900,
+  "horizon_min": 30,
+  "target_threshold_mg_dl": 70.0,
+  "min_valid_hr_coverage_60m": 0.65,
+  "feature_names": [
+    "hr_mean_15m",
+    "hr_std_15m",
+    "hr_mean_30m",
+    "hr_mean_60m",
+    "hr_trend_30m",
+    "hr_delta_15m_60m",
+    "steps_sum_15m",
+    "steps_sum_30m",
+    "steps_sum_60m",
+    "valid_hr_coverage_60m",
+    "overnight_sin_hour",
+    "overnight_cos_hour"
+  ],
+  "scaler_mean": [
+    67.772346,
+    2.85592,
+    68.037743,
+    68.608759,
+    -0.52987,
+    -0.836413,
+    34.454449,
+    72.185195,
+    161.004779,
+    0.993723,
+    0.459711,
+    0.634287
+  ],
+  "scaler_scale": [
+    11.886487,
+    2.460412,
+    11.745627,
+    11.677165,
+    4.87804,
+    4.099016,
+    137.377833,
+    252.544107,
+    470.522495,
+    0.023185,
+    0.494815,
+    0.37617
+  ],
+  "weights": [
+    -0.030001,
+    0.020586,
+    -0.07823,
+    0.001283,
+    0.064818,
+    -0.090646,
+    0.108796,
+    0.068819,
+    -0.105084,
+    -0.049854,
+    -0.295716,
+    -0.00762
+  ],
+  "intercept": -0.040207,
+  "probability_threshold": 0.631699,
+  "dataset_summary": {
+    "participants_total": 25,
+    "participants_with_eligible_bins": 24,
+    "total_eligible_overnight_bins": 27409,
+    "total_new_low_onset_bins": 761,
+    "base_event_rate": 0.02776
+  },
+  "cross_participant_cv_comparison": {
+    "baseline_constant_rate": {
+      "threshold": 0.0303,
+      "total_bins": 27409,
+      "eligible_event_bins": 761,
+      "events_warned": 384,
+      "sensitivity": 0.5046,
+      "false_positives": 14580,
+      "specificity": 0.4529,
+      "false_alerts_per_monitored_night": 19.15,
+      "roc_auc": 0.4681956492409338,
+      "pr_auc": 0.026078285487028993,
+      "usable_warning_minutes_nominal": 29.25,
+      "per_participant": {
+        "HUPA0001P": {
+          "bins": 454,
+          "eligible_events": 10,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0002P": {
+          "bins": 263,
+          "eligible_events": 13,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0003P": {
+          "bins": 380,
+          "eligible_events": 21,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0004P": {
+          "bins": 142,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0005P": {
+          "bins": 252,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0006P": {
+          "bins": 239,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0007P": {
+          "bins": 319,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0010P": {
+          "bins": 38,
+          "eligible_events": 6,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0011P": {
+          "bins": 449,
+          "eligible_events": 10,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0014P": {
+          "bins": 364,
+          "eligible_events": 8,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0015P": {
+          "bins": 427,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0016P": {
+          "bins": 285,
+          "eligible_events": 25,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0017P": {
+          "bins": 339,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0018P": {
+          "bins": 391,
+          "eligible_events": 14,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0019P": {
+          "bins": 393,
+          "eligible_events": 15,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0020P": {
+          "bins": 347,
+          "eligible_events": 2,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0021P": {
+          "bins": 277,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0022P": {
+          "bins": 379,
+          "eligible_events": 22,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0023P": {
+          "bins": 479,
+          "eligible_events": 9,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0024P": {
+          "bins": 298,
+          "eligible_events": 14,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0025P": {
+          "bins": 374,
+          "eligible_events": 15,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0026P": {
+          "bins": 3610,
+          "eligible_events": 100,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        },
+        "HUPA0027P": {
+          "bins": 14964,
+          "eligible_events": 384,
+          "events_warned": 384,
+          "sensitivity": 1.0,
+          "false_alerts_per_night": 35.076,
+          "roc_auc": 0.5
+        },
+        "HUPA0028P": {
+          "bins": 1946,
+          "eligible_events": 41,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.5
+        }
+      }
+    },
+    "logreg_activity_time_only": {
+      "threshold": 0.6157,
+      "total_bins": 27409,
+      "eligible_event_bins": 761,
+      "events_warned": 28,
+      "sensitivity": 0.0368,
+      "false_positives": 761,
+      "specificity": 0.9714,
+      "false_alerts_per_monitored_night": 1.0,
+      "roc_auc": 0.5665242608064804,
+      "pr_auc": 0.034848229423093305,
+      "usable_warning_minutes_nominal": 29.25,
+      "per_participant": {
+        "HUPA0001P": {
+          "bins": 454,
+          "eligible_events": 10,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.507,
+          "roc_auc": 0.4868243243243243
+        },
+        "HUPA0002P": {
+          "bins": 263,
+          "eligible_events": 13,
+          "events_warned": 1,
+          "sensitivity": 0.0769,
+          "false_alerts_per_night": 0.684,
+          "roc_auc": 0.732
+        },
+        "HUPA0003P": {
+          "bins": 380,
+          "eligible_events": 21,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.368,
+          "roc_auc": 0.4513198036874917
+        },
+        "HUPA0004P": {
+          "bins": 142,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.521,
+          "roc_auc": 0.296195652173913
+        },
+        "HUPA0005P": {
+          "bins": 252,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.6446180555555555
+        },
+        "HUPA0006P": {
+          "bins": 239,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.41,
+          "roc_auc": 0.3718795888399412
+        },
+        "HUPA0007P": {
+          "bins": 319,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.903,
+          "roc_auc": 0.5829261672095548
+        },
+        "HUPA0010P": {
+          "bins": 38,
+          "eligible_events": 6,
+          "events_warned": 1,
+          "sensitivity": 0.1667,
+          "false_alerts_per_night": 3.789,
+          "roc_auc": 0.3359375
+        },
+        "HUPA0011P": {
+          "bins": 449,
+          "eligible_events": 10,
+          "events_warned": 1,
+          "sensitivity": 0.1,
+          "false_alerts_per_night": 0.882,
+          "roc_auc": 0.5727790432801823
+        },
+        "HUPA0014P": {
+          "bins": 364,
+          "eligible_events": 8,
+          "events_warned": 1,
+          "sensitivity": 0.125,
+          "false_alerts_per_night": 2.077,
+          "roc_auc": 0.8521769662921348
+        },
+        "HUPA0015P": {
+          "bins": 427,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.265,
+          "roc_auc": 0.25325059101654845
+        },
+        "HUPA0016P": {
+          "bins": 285,
+          "eligible_events": 25,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.379,
+          "roc_auc": 0.7208461538461538
+        },
+        "HUPA0017P": {
+          "bins": 339,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.85,
+          "roc_auc": 0.9276119402985075
+        },
+        "HUPA0018P": {
+          "bins": 391,
+          "eligible_events": 14,
+          "events_warned": 3,
+          "sensitivity": 0.2143,
+          "false_alerts_per_night": 1.473,
+          "roc_auc": 0.6441834028040925
+        },
+        "HUPA0019P": {
+          "bins": 393,
+          "eligible_events": 15,
+          "events_warned": 3,
+          "sensitivity": 0.2,
+          "false_alerts_per_night": 2.473,
+          "roc_auc": 0.7377425044091711
+        },
+        "HUPA0020P": {
+          "bins": 347,
+          "eligible_events": 2,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.415,
+          "roc_auc": 0.5391304347826087
+        },
+        "HUPA0021P": {
+          "bins": 277,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.209,
+          "roc_auc": 0.20283882783882784
+        },
+        "HUPA0022P": {
+          "bins": 379,
+          "eligible_events": 22,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.285,
+          "roc_auc": 0.3792335115864528
+        },
+        "HUPA0023P": {
+          "bins": 479,
+          "eligible_events": 9,
+          "events_warned": 1,
+          "sensitivity": 0.1111,
+          "false_alerts_per_night": 0.902,
+          "roc_auc": 0.6029550827423167
+        },
+        "HUPA0024P": {
+          "bins": 298,
+          "eligible_events": 14,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.604,
+          "roc_auc": 0.8258299798792758
+        },
+        "HUPA0025P": {
+          "bins": 374,
+          "eligible_events": 15,
+          "events_warned": 1,
+          "sensitivity": 0.0667,
+          "false_alerts_per_night": 1.059,
+          "roc_auc": 0.3867223769730734
+        },
+        "HUPA0026P": {
+          "bins": 3610,
+          "eligible_events": 100,
+          "events_warned": 7,
+          "sensitivity": 0.07,
+          "false_alerts_per_night": 3.859,
+          "roc_auc": 0.49500569800569794
+        },
+        "HUPA0027P": {
+          "bins": 14964,
+          "eligible_events": 384,
+          "events_warned": 8,
+          "sensitivity": 0.0208,
+          "false_alerts_per_night": 0.294,
+          "roc_auc": 0.5930755601280292
+        },
+        "HUPA0028P": {
+          "bins": 1946,
+          "eligible_events": 41,
+          "events_warned": 1,
+          "sensitivity": 0.0244,
+          "false_alerts_per_night": 0.296,
+          "roc_auc": 0.5413993982459511
+        }
+      }
+    },
+    "logreg_hr_only": {
+      "threshold": 0.5867,
+      "total_bins": 27409,
+      "eligible_event_bins": 761,
+      "events_warned": 20,
+      "sensitivity": 0.0263,
+      "false_positives": 761,
+      "specificity": 0.9714,
+      "false_alerts_per_monitored_night": 1.0,
+      "roc_auc": 0.5434345352522061,
+      "pr_auc": 0.03144730104148654,
+      "usable_warning_minutes_nominal": 29.25,
+      "per_participant": {
+        "HUPA0001P": {
+          "bins": 454,
+          "eligible_events": 10,
+          "events_warned": 2,
+          "sensitivity": 0.2,
+          "false_alerts_per_night": 1.507,
+          "roc_auc": 0.570045045045045
+        },
+        "HUPA0002P": {
+          "bins": 263,
+          "eligible_events": 13,
+          "events_warned": 2,
+          "sensitivity": 0.1538,
+          "false_alerts_per_night": 0.411,
+          "roc_auc": 0.6507692307692309
+        },
+        "HUPA0003P": {
+          "bins": 380,
+          "eligible_events": 21,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 3.316,
+          "roc_auc": 0.3566786045894681
+        },
+        "HUPA0004P": {
+          "bins": 142,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.535,
+          "roc_auc": 0.0688405797101449
+        },
+        "HUPA0005P": {
+          "bins": 252,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.286,
+          "roc_auc": 0.6381944444444445
+        },
+        "HUPA0006P": {
+          "bins": 239,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.41,
+          "roc_auc": 0.5279001468428781
+        },
+        "HUPA0007P": {
+          "bins": 319,
+          "eligible_events": 12,
+          "events_warned": 1,
+          "sensitivity": 0.0833,
+          "false_alerts_per_night": 3.047,
+          "roc_auc": 0.36237785016286644
+        },
+        "HUPA0010P": {
+          "bins": 38,
+          "eligible_events": 6,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.842,
+          "roc_auc": 0.25
+        },
+        "HUPA0011P": {
+          "bins": 449,
+          "eligible_events": 10,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.443,
+          "roc_auc": 0.6097949886104783
+        },
+        "HUPA0014P": {
+          "bins": 364,
+          "eligible_events": 8,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.978,
+          "roc_auc": 0.769311797752809
+        },
+        "HUPA0015P": {
+          "bins": 427,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.686,
+          "roc_auc": 0.3605200945626478
+        },
+        "HUPA0016P": {
+          "bins": 285,
+          "eligible_events": 25,
+          "events_warned": 2,
+          "sensitivity": 0.08,
+          "false_alerts_per_night": 0.253,
+          "roc_auc": 0.5990769230769231
+        },
+        "HUPA0017P": {
+          "bins": 339,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.549,
+          "roc_auc": 0.7708955223880596
+        },
+        "HUPA0018P": {
+          "bins": 391,
+          "eligible_events": 14,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.368,
+          "roc_auc": 0.6811292156119743
+        },
+        "HUPA0019P": {
+          "bins": 393,
+          "eligible_events": 15,
+          "events_warned": 2,
+          "sensitivity": 0.1333,
+          "false_alerts_per_night": 3.206,
+          "roc_auc": 0.6409171075837743
+        },
+        "HUPA0020P": {
+          "bins": 347,
+          "eligible_events": 2,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.622,
+          "roc_auc": 0.23768115942028983
+        },
+        "HUPA0021P": {
+          "bins": 277,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.43,
+          "roc_auc": 0.5540293040293041
+        },
+        "HUPA0022P": {
+          "bins": 379,
+          "eligible_events": 22,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.38,
+          "roc_auc": 0.48128342245989303
+        },
+        "HUPA0023P": {
+          "bins": 479,
+          "eligible_events": 9,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.48,
+          "roc_auc": 0.5711583924349882
+        },
+        "HUPA0024P": {
+          "bins": 298,
+          "eligible_events": 14,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.846,
+          "roc_auc": 0.7457243460764588
+        },
+        "HUPA0025P": {
+          "bins": 374,
+          "eligible_events": 15,
+          "events_warned": 1,
+          "sensitivity": 0.0667,
+          "false_alerts_per_night": 3.465,
+          "roc_auc": 0.46072423398328693
+        },
+        "HUPA0026P": {
+          "bins": 3610,
+          "eligible_events": 100,
+          "events_warned": 8,
+          "sensitivity": 0.08,
+          "false_alerts_per_night": 2.513,
+          "roc_auc": 0.49904843304843305
+        },
+        "HUPA0027P": {
+          "bins": 14964,
+          "eligible_events": 384,
+          "events_warned": 2,
+          "sensitivity": 0.0052,
+          "false_alerts_per_night": 0.32,
+          "roc_auc": 0.5522823966906723
+        },
+        "HUPA0028P": {
+          "bins": 1946,
+          "eligible_events": 41,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.499,
+          "roc_auc": 0.5896741565840856
+        }
+      }
+    },
+    "logreg_hr_plus_activity": {
+      "threshold": 0.6317,
+      "total_bins": 27409,
+      "eligible_event_bins": 761,
+      "events_warned": 27,
+      "sensitivity": 0.0355,
+      "false_positives": 761,
+      "specificity": 0.9714,
+      "false_alerts_per_monitored_night": 1.0,
+      "roc_auc": 0.5628768899727838,
+      "pr_auc": 0.03369083778234061,
+      "usable_warning_minutes_nominal": 29.25,
+      "per_participant": {
+        "HUPA0001P": {
+          "bins": 454,
+          "eligible_events": 10,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.714,
+          "roc_auc": 0.5918918918918918
+        },
+        "HUPA0002P": {
+          "bins": 263,
+          "eligible_events": 13,
+          "events_warned": 1,
+          "sensitivity": 0.0769,
+          "false_alerts_per_night": 1.369,
+          "roc_auc": 0.752
+        },
+        "HUPA0003P": {
+          "bins": 380,
+          "eligible_events": 21,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.653,
+          "roc_auc": 0.4650484149091391
+        },
+        "HUPA0004P": {
+          "bins": 142,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.775,
+          "roc_auc": 0.2844202898550725
+        },
+        "HUPA0005P": {
+          "bins": 252,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.429,
+          "roc_auc": 0.648611111111111
+        },
+        "HUPA0006P": {
+          "bins": 239,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.109,
+          "roc_auc": 0.4045521292217328
+        },
+        "HUPA0007P": {
+          "bins": 319,
+          "eligible_events": 12,
+          "events_warned": 1,
+          "sensitivity": 0.0833,
+          "false_alerts_per_night": 4.966,
+          "roc_auc": 0.5610749185667753
+        },
+        "HUPA0010P": {
+          "bins": 38,
+          "eligible_events": 6,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.895,
+          "roc_auc": 0.38020833333333337
+        },
+        "HUPA0011P": {
+          "bins": 449,
+          "eligible_events": 10,
+          "events_warned": 1,
+          "sensitivity": 0.1,
+          "false_alerts_per_night": 1.283,
+          "roc_auc": 0.5574031890660591
+        },
+        "HUPA0014P": {
+          "bins": 364,
+          "eligible_events": 8,
+          "events_warned": 2,
+          "sensitivity": 0.25,
+          "false_alerts_per_night": 0.89,
+          "roc_auc": 0.9122191011235955
+        },
+        "HUPA0015P": {
+          "bins": 427,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 4.215,
+          "roc_auc": 0.1595744680851064
+        },
+        "HUPA0016P": {
+          "bins": 285,
+          "eligible_events": 25,
+          "events_warned": 1,
+          "sensitivity": 0.04,
+          "false_alerts_per_night": 0.126,
+          "roc_auc": 0.7321538461538462
+        },
+        "HUPA0017P": {
+          "bins": 339,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.743,
+          "roc_auc": 0.9246268656716418
+        },
+        "HUPA0018P": {
+          "bins": 391,
+          "eligible_events": 14,
+          "events_warned": 2,
+          "sensitivity": 0.1429,
+          "false_alerts_per_night": 0.829,
+          "roc_auc": 0.705001894657067
+        },
+        "HUPA0019P": {
+          "bins": 393,
+          "eligible_events": 15,
+          "events_warned": 2,
+          "sensitivity": 0.1333,
+          "false_alerts_per_night": 2.382,
+          "roc_auc": 0.6874779541446209
+        },
+        "HUPA0020P": {
+          "bins": 347,
+          "eligible_events": 2,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.83,
+          "roc_auc": 0.5681159420289855
+        },
+        "HUPA0021P": {
+          "bins": 277,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.949,
+          "roc_auc": 0.19230769230769232
+        },
+        "HUPA0022P": {
+          "bins": 379,
+          "eligible_events": 22,
+          "events_warned": 2,
+          "sensitivity": 0.0909,
+          "false_alerts_per_night": 2.185,
+          "roc_auc": 0.45938375350140054
+        },
+        "HUPA0023P": {
+          "bins": 479,
+          "eligible_events": 9,
+          "events_warned": 1,
+          "sensitivity": 0.1111,
+          "false_alerts_per_night": 1.653,
+          "roc_auc": 0.5905437352245864
+        },
+        "HUPA0024P": {
+          "bins": 298,
+          "eligible_events": 14,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.208,
+          "roc_auc": 0.8106136820925554
+        },
+        "HUPA0025P": {
+          "bins": 374,
+          "eligible_events": 15,
+          "events_warned": 1,
+          "sensitivity": 0.0667,
+          "false_alerts_per_night": 2.31,
+          "roc_auc": 0.41652739090065
+        },
+        "HUPA0026P": {
+          "bins": 3610,
+          "eligible_events": 100,
+          "events_warned": 6,
+          "sensitivity": 0.06,
+          "false_alerts_per_night": 1.795,
+          "roc_auc": 0.5196951566951566
+        },
+        "HUPA0027P": {
+          "bins": 14964,
+          "eligible_events": 384,
+          "events_warned": 7,
+          "sensitivity": 0.0182,
+          "false_alerts_per_night": 0.534,
+          "roc_auc": 0.5947007530292638
+        },
+        "HUPA0028P": {
+          "bins": 1946,
+          "eligible_events": 41,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.407,
+          "roc_auc": 0.49905895909352793
+        }
+      }
+    },
+    "tree_depth3_hr_plus_activity": {
+      "threshold": 0.6744,
+      "total_bins": 27409,
+      "eligible_event_bins": 761,
+      "events_warned": 24,
+      "sensitivity": 0.0315,
+      "false_positives": 881,
+      "specificity": 0.9669,
+      "false_alerts_per_monitored_night": 1.157,
+      "roc_auc": 0.5357007214511393,
+      "pr_auc": 0.030891523520024174,
+      "usable_warning_minutes_nominal": 29.25,
+      "per_participant": {
+        "HUPA0001P": {
+          "bins": 454,
+          "eligible_events": 10,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.4608108108108109
+        },
+        "HUPA0002P": {
+          "bins": 263,
+          "eligible_events": 13,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.916,
+          "roc_auc": 0.4913846153846154
+        },
+        "HUPA0003P": {
+          "bins": 380,
+          "eligible_events": 21,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.36317814033691476
+        },
+        "HUPA0004P": {
+          "bins": 142,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 3.042,
+          "roc_auc": 0.2282608695652174
+        },
+        "HUPA0005P": {
+          "bins": 252,
+          "eligible_events": 12,
+          "events_warned": 1,
+          "sensitivity": 0.0833,
+          "false_alerts_per_night": 1.429,
+          "roc_auc": 0.6039930555555556
+        },
+        "HUPA0006P": {
+          "bins": 239,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.4282305433186491
+        },
+        "HUPA0007P": {
+          "bins": 319,
+          "eligible_events": 12,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.257,
+          "roc_auc": 0.5344733984799132
+        },
+        "HUPA0010P": {
+          "bins": 38,
+          "eligible_events": 6,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.3098958333333333
+        },
+        "HUPA0011P": {
+          "bins": 449,
+          "eligible_events": 10,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.4972665148063781
+        },
+        "HUPA0014P": {
+          "bins": 364,
+          "eligible_events": 8,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.7910814606741573
+        },
+        "HUPA0015P": {
+          "bins": 427,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.686,
+          "roc_auc": 0.31028368794326244
+        },
+        "HUPA0016P": {
+          "bins": 285,
+          "eligible_events": 25,
+          "events_warned": 3,
+          "sensitivity": 0.12,
+          "false_alerts_per_night": 0.126,
+          "roc_auc": 0.7376153846153847
+        },
+        "HUPA0017P": {
+          "bins": 339,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.7723880597014926
+        },
+        "HUPA0018P": {
+          "bins": 391,
+          "eligible_events": 14,
+          "events_warned": 1,
+          "sensitivity": 0.0714,
+          "false_alerts_per_night": 1.934,
+          "roc_auc": 0.7892194012883669
+        },
+        "HUPA0019P": {
+          "bins": 393,
+          "eligible_events": 15,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.7178130511463845
+        },
+        "HUPA0020P": {
+          "bins": 347,
+          "eligible_events": 2,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.075,
+          "roc_auc": 0.2579710144927536
+        },
+        "HUPA0021P": {
+          "bins": 277,
+          "eligible_events": 4,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 0.0,
+          "roc_auc": 0.586080586080586
+        },
+        "HUPA0022P": {
+          "bins": 379,
+          "eligible_events": 22,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 2.185,
+          "roc_auc": 0.4425133689839572
+        },
+        "HUPA0023P": {
+          "bins": 479,
+          "eligible_events": 9,
+          "events_warned": 2,
+          "sensitivity": 0.2222,
+          "false_alerts_per_night": 2.706,
+          "roc_auc": 0.577304964539007
+        },
+        "HUPA0024P": {
+          "bins": 298,
+          "eligible_events": 14,
+          "events_warned": 0,
+          "sensitivity": 0.0,
+          "false_alerts_per_night": 1.087,
+          "roc_auc": 0.670145875251509
+        },
+        "HUPA0025P": {
+          "bins": 374,
+          "eligible_events": 15,
+          "events_warned": 1,
+          "sensitivity": 0.0667,
+          "false_alerts_per_night": 2.599,
+          "roc_auc": 0.4501392757660167
+        },
+        "HUPA0026P": {
+          "bins": 3610,
+          "eligible_events": 100,
+          "events_warned": 10,
+          "sensitivity": 0.1,
+          "false_alerts_per_night": 2.264,
+          "roc_auc": 0.4903789173789174
+        },
+        "HUPA0027P": {
+          "bins": 14964,
+          "eligible_events": 384,
+          "events_warned": 3,
+          "sensitivity": 0.0078,
+          "false_alerts_per_night": 0.847,
+          "roc_auc": 0.5514281835848194
+        },
+        "HUPA0028P": {
+          "bins": 1946,
+          "eligible_events": 41,
+          "events_warned": 3,
+          "sensitivity": 0.0732,
+          "false_alerts_per_night": 1.646,
+          "roc_auc": 0.5598233147685807
+        }
+      }
+    }
+  },
+  "personalized_temporal_split_summary": {
+    "threshold": 0.755,
+    "total_bins": 10812,
+    "eligible_event_bins": 294,
+    "events_warned": 16,
+    "sensitivity": 0.0544,
+    "false_positives": 300,
+    "specificity": 0.9715,
+    "false_alerts_per_monitored_night": 0.999,
+    "roc_auc": 0.564929831982232,
+    "pr_auc": 0.03547621816792971,
+    "usable_warning_minutes_nominal": 29.25,
+    "per_participant": {
+      "HUPA0001P": {
+        "bins": 178,
+        "eligible_events": 4,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 2.427,
+        "roc_auc": 0.46839080459770116
+      },
+      "HUPA0002P": {
+        "bins": 102,
+        "eligible_events": 3,
+        "events_warned": 1,
+        "sensitivity": 0.3333,
+        "false_alerts_per_night": 0.0,
+        "roc_auc": 0.9057239057239057
+      },
+      "HUPA0003P": {
+        "bins": 148,
+        "eligible_events": 8,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 1.459,
+        "roc_auc": 0.47232142857142856
+      },
+      "HUPA0005P": {
+        "bins": 97,
+        "eligible_events": 2,
+        "events_warned": 1,
+        "sensitivity": 0.5,
+        "false_alerts_per_night": 1.113,
+        "roc_auc": 0.9473684210526316
+      },
+      "HUPA0006P": {
+        "bins": 92,
+        "eligible_events": 0,
+        "events_warned": null,
+        "sensitivity": null,
+        "false_alerts_per_night": 0.783,
+        "roc_auc": null
+      },
+      "HUPA0007P": {
+        "bins": 124,
+        "eligible_events": 4,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 1.161,
+        "roc_auc": 0.6270833333333332
+      },
+      "HUPA0011P": {
+        "bins": 176,
+        "eligible_events": 2,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 2.659,
+        "roc_auc": 0.7672413793103449
+      },
+      "HUPA0014P": {
+        "bins": 142,
+        "eligible_events": 4,
+        "events_warned": 1,
+        "sensitivity": 0.25,
+        "false_alerts_per_night": 0.507,
+        "roc_auc": 0.9601449275362319
+      },
+      "HUPA0015P": {
+        "bins": 167,
+        "eligible_events": 2,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 4.311,
+        "roc_auc": 0.5545454545454545
+      },
+      "HUPA0016P": {
+        "bins": 110,
+        "eligible_events": 9,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 0.0,
+        "roc_auc": 0.7480748074807481
+      },
+      "HUPA0017P": {
+        "bins": 132,
+        "eligible_events": 0,
+        "events_warned": null,
+        "sensitivity": null,
+        "false_alerts_per_night": 1.909,
+        "roc_auc": null
+      },
+      "HUPA0018P": {
+        "bins": 153,
+        "eligible_events": 7,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 3.529,
+        "roc_auc": 0.474559686888454
+      },
+      "HUPA0019P": {
+        "bins": 154,
+        "eligible_events": 8,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 1.403,
+        "roc_auc": 0.6464041095890412
+      },
+      "HUPA0020P": {
+        "bins": 135,
+        "eligible_events": 0,
+        "events_warned": null,
+        "sensitivity": null,
+        "false_alerts_per_night": 2.933,
+        "roc_auc": null
+      },
+      "HUPA0021P": {
+        "bins": 107,
+        "eligible_events": 0,
+        "events_warned": null,
+        "sensitivity": null,
+        "false_alerts_per_night": 12.449,
+        "roc_auc": null
+      },
+      "HUPA0022P": {
+        "bins": 148,
+        "eligible_events": 7,
+        "events_warned": 3,
+        "sensitivity": 0.4286,
+        "false_alerts_per_night": 4.865,
+        "roc_auc": 0.5906788247213779
+      },
+      "HUPA0023P": {
+        "bins": 188,
+        "eligible_events": 2,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 2.681,
+        "roc_auc": 0.15053763440860213
+      },
+      "HUPA0024P": {
+        "bins": 116,
+        "eligible_events": 6,
+        "events_warned": 2,
+        "sensitivity": 0.3333,
+        "false_alerts_per_night": 1.552,
+        "roc_auc": 0.8590909090909091
+      },
+      "HUPA0025P": {
+        "bins": 146,
+        "eligible_events": 5,
+        "events_warned": 0,
+        "sensitivity": 0.0,
+        "false_alerts_per_night": 0.74,
+        "roc_auc": 0.28936170212765955
+      },
+      "HUPA0026P": {
+        "bins": 1440,
+        "eligible_events": 45,
+        "events_warned": 2,
+        "sensitivity": 0.0444,
+        "false_alerts_per_night": 1.4,
+        "roc_auc": 0.48527279968140175
+      },
+      "HUPA0027P": {
+        "bins": 5982,
+        "eligible_events": 155,
+        "events_warned": 3,
+        "sensitivity": 0.0194,
+        "false_alerts_per_night": 0.138,
+        "roc_auc": 0.5844727270714195
+      },
+      "HUPA0028P": {
+        "bins": 775,
+        "eligible_events": 21,
+        "events_warned": 3,
+        "sensitivity": 0.1429,
+        "false_alerts_per_night": 1.905,
+        "roc_auc": 0.6754452444107616
+      }
+    }
+  },
+  "participant_inventories": [
+    {
+      "participant_id": "HUPA0001P",
+      "raw_cgm_observed_count": 1536,
+      "preprocessed_row_count": 4096,
+      "sleep_record_count": 52,
+      "eligible_overnight_bins": 454,
+      "new_low_onset_bins": 10,
+      "already_low_excluded_bins": 25,
+      "missing_followup_bins": 36,
+      "low_coverage_abstained_bins": 25
+    },
+    {
+      "participant_id": "HUPA0002P",
+      "raw_cgm_observed_count": 1267,
+      "preprocessed_row_count": 3181,
+      "sleep_record_count": 22,
+      "eligible_overnight_bins": 263,
+      "new_low_onset_bins": 13,
+      "already_low_excluded_bins": 116,
+      "missing_followup_bins": 1,
+      "low_coverage_abstained_bins": 18
+    },
+    {
+      "participant_id": "HUPA0003P",
+      "raw_cgm_observed_count": 1446,
+      "preprocessed_row_count": 3770,
+      "sleep_record_count": 28,
+      "eligible_overnight_bins": 380,
+      "new_low_onset_bins": 21,
+      "already_low_excluded_bins": 68,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 25
+    },
+    {
+      "participant_id": "HUPA0004P",
+      "raw_cgm_observed_count": 953,
+      "preprocessed_row_count": 3184,
+      "sleep_record_count": 26,
+      "eligible_overnight_bins": 142,
+      "new_low_onset_bins": 4,
+      "already_low_excluded_bins": 27,
+      "missing_followup_bins": 96,
+      "low_coverage_abstained_bins": 205
+    },
+    {
+      "participant_id": "HUPA0005P",
+      "raw_cgm_observed_count": 1528,
+      "preprocessed_row_count": 3858,
+      "sleep_record_count": 20,
+      "eligible_overnight_bins": 252,
+      "new_low_onset_bins": 12,
+      "already_low_excluded_bins": 20,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 204
+    },
+    {
+      "participant_id": "HUPA0006P",
+      "raw_cgm_observed_count": 783,
+      "preprocessed_row_count": 2290,
+      "sleep_record_count": 22,
+      "eligible_overnight_bins": 239,
+      "new_low_onset_bins": 12,
+      "already_low_excluded_bins": 40,
+      "missing_followup_bins": 45,
+      "low_coverage_abstained_bins": 0
+    },
+    {
+      "participant_id": "HUPA0007P",
+      "raw_cgm_observed_count": 1527,
+      "preprocessed_row_count": 3857,
+      "sleep_record_count": 34,
+      "eligible_overnight_bins": 319,
+      "new_low_onset_bins": 12,
+      "already_low_excluded_bins": 69,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 88
+    },
+    {
+      "participant_id": "HUPA0009P",
+      "raw_cgm_observed_count": 0,
+      "preprocessed_row_count": 3812,
+      "sleep_record_count": 26,
+      "eligible_overnight_bins": 0,
+      "new_low_onset_bins": 0,
+      "already_low_excluded_bins": 0,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 0
+    },
+    {
+      "participant_id": "HUPA0010P",
+      "raw_cgm_observed_count": 199,
+      "preprocessed_row_count": 2976,
+      "sleep_record_count": 20,
+      "eligible_overnight_bins": 38,
+      "new_low_onset_bins": 6,
+      "already_low_excluded_bins": 3,
+      "missing_followup_bins": 191,
+      "low_coverage_abstained_bins": 164
+    },
+    {
+      "participant_id": "HUPA0011P",
+      "raw_cgm_observed_count": 1507,
+      "preprocessed_row_count": 3839,
+      "sleep_record_count": 32,
+      "eligible_overnight_bins": 449,
+      "new_low_onset_bins": 10,
+      "already_low_excluded_bins": 9,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 18
+    },
+    {
+      "participant_id": "HUPA0014P",
+      "raw_cgm_observed_count": 1189,
+      "preprocessed_row_count": 3829,
+      "sleep_record_count": 30,
+      "eligible_overnight_bins": 364,
+      "new_low_onset_bins": 8,
+      "already_low_excluded_bins": 16,
+      "missing_followup_bins": 52,
+      "low_coverage_abstained_bins": 44
+    },
+    {
+      "participant_id": "HUPA0015P",
+      "raw_cgm_observed_count": 1263,
+      "preprocessed_row_count": 3792,
+      "sleep_record_count": 30,
+      "eligible_overnight_bins": 427,
+      "new_low_onset_bins": 4,
+      "already_low_excluded_bins": 15,
+      "missing_followup_bins": 9,
+      "low_coverage_abstained_bins": 17
+    },
+    {
+      "participant_id": "HUPA0016P",
+      "raw_cgm_observed_count": 1255,
+      "preprocessed_row_count": 3835,
+      "sleep_record_count": 28,
+      "eligible_overnight_bins": 285,
+      "new_low_onset_bins": 25,
+      "already_low_excluded_bins": 68,
+      "missing_followup_bins": 106,
+      "low_coverage_abstained_bins": 17
+    },
+    {
+      "participant_id": "HUPA0017P",
+      "raw_cgm_observed_count": 1348,
+      "preprocessed_row_count": 3599,
+      "sleep_record_count": 26,
+      "eligible_overnight_bins": 339,
+      "new_low_onset_bins": 4,
+      "already_low_excluded_bins": 8,
+      "missing_followup_bins": 35,
+      "low_coverage_abstained_bins": 94
+    },
+    {
+      "participant_id": "HUPA0018P",
+      "raw_cgm_observed_count": 1407,
+      "preprocessed_row_count": 3895,
+      "sleep_record_count": 28,
+      "eligible_overnight_bins": 391,
+      "new_low_onset_bins": 14,
+      "already_low_excluded_bins": 85,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 0
+    },
+    {
+      "participant_id": "HUPA0019P",
+      "raw_cgm_observed_count": 1433,
+      "preprocessed_row_count": 3711,
+      "sleep_record_count": 20,
+      "eligible_overnight_bins": 393,
+      "new_low_onset_bins": 15,
+      "already_low_excluded_bins": 22,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 53
+    },
+    {
+      "participant_id": "HUPA0020P",
+      "raw_cgm_observed_count": 1095,
+      "preprocessed_row_count": 2862,
+      "sleep_record_count": 20,
+      "eligible_overnight_bins": 347,
+      "new_low_onset_bins": 2,
+      "already_low_excluded_bins": 4,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 9
+    },
+    {
+      "participant_id": "HUPA0021P",
+      "raw_cgm_observed_count": 919,
+      "preprocessed_row_count": 2343,
+      "sleep_record_count": 18,
+      "eligible_overnight_bins": 277,
+      "new_low_onset_bins": 4,
+      "already_low_excluded_bins": 11,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 0
+    },
+    {
+      "participant_id": "HUPA0022P",
+      "raw_cgm_observed_count": 1439,
+      "preprocessed_row_count": 4023,
+      "sleep_record_count": 50,
+      "eligible_overnight_bins": 379,
+      "new_low_onset_bins": 22,
+      "already_low_excluded_bins": 95,
+      "missing_followup_bins": 38,
+      "low_coverage_abstained_bins": 0
+    },
+    {
+      "participant_id": "HUPA0023P",
+      "raw_cgm_observed_count": 1496,
+      "preprocessed_row_count": 3919,
+      "sleep_record_count": 28,
+      "eligible_overnight_bins": 479,
+      "new_low_onset_bins": 9,
+      "already_low_excluded_bins": 19,
+      "missing_followup_bins": 8,
+      "low_coverage_abstained_bins": 6
+    },
+    {
+      "participant_id": "HUPA0024P",
+      "raw_cgm_observed_count": 1153,
+      "preprocessed_row_count": 2902,
+      "sleep_record_count": 36,
+      "eligible_overnight_bins": 298,
+      "new_low_onset_bins": 14,
+      "already_low_excluded_bins": 43,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 19
+    },
+    {
+      "participant_id": "HUPA0025P",
+      "raw_cgm_observed_count": 1615,
+      "preprocessed_row_count": 4006,
+      "sleep_record_count": 28,
+      "eligible_overnight_bins": 374,
+      "new_low_onset_bins": 15,
+      "already_low_excluded_bins": 50,
+      "missing_followup_bins": 0,
+      "low_coverage_abstained_bins": 80
+    },
+    {
+      "participant_id": "HUPA0026P",
+      "raw_cgm_observed_count": 12985,
+      "preprocessed_row_count": 40605,
+      "sleep_record_count": 312,
+      "eligible_overnight_bins": 3610,
+      "new_low_onset_bins": 100,
+      "already_low_excluded_bins": 467,
+      "missing_followup_bins": 931,
+      "low_coverage_abstained_bins": 328
+    },
+    {
+      "participant_id": "HUPA0027P",
+      "raw_cgm_observed_count": 61211,
+      "preprocessed_row_count": 165306,
+      "sleep_record_count": 994,
+      "eligible_overnight_bins": 14964,
+      "new_low_onset_bins": 384,
+      "already_low_excluded_bins": 1266,
+      "missing_followup_bins": 1371,
+      "low_coverage_abstained_bins": 3603
+    },
+    {
+      "participant_id": "HUPA0028P",
+      "raw_cgm_observed_count": 6330,
+      "preprocessed_row_count": 25902,
+      "sleep_record_count": 256,
+      "eligible_overnight_bins": 1946,
+      "new_low_onset_bins": 41,
+      "already_low_excluded_bins": 43,
+      "missing_followup_bins": 1205,
+      "low_coverage_abstained_bins": 82
+    }
+  ],
+  "limitations": [
+    "Trained on Fitbit Ionic 1-min HR/steps and FreeStyle Libre 2 15-min CGM; transfer to XIAO MAX30102 + MPU6050 is unverified.",
+    "Does not measure blood glucose or replace CGM.",
+    "Autonomous medical escalation is disabled until clinical and hardware validation completes."
+  ],
+  "artifact_sha256": "9d2848c1f10bc73c61c8cce336d8103a539dae1772b59894999e44bf96c351db"
+}

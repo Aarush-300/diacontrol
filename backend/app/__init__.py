@@ -1,0 +1,1 @@
+"""DiaControl backend FastAPI application."""
