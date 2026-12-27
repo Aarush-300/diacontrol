@@ -359,3 +359,285 @@ def window_metrics(y_true: np.ndarray, scores: np.ndarray, thresholds: np.ndarra
         "window_tp": tp,
         "window_fp": fp,
     }
+
+
+# ---------------------------------------------------------------------------
+# v3 Common-grid accuracy, chronological policy selection & clustered CIs
+# ---------------------------------------------------------------------------
+
+def evaluate_common_grid_accuracy(
+    grid_ts: np.ndarray,
+    grid_y: np.ndarray,
+    decision_ts: np.ndarray,
+    decision_scores: np.ndarray,
+    decision_preds: np.ndarray,
+    decision_issued: np.ndarray,
+    expiry_sec: int = 900,
+) -> dict:
+    """Evaluate any schedule fairly on a common reference grid using latest still-valid prediction.
+
+    Expired or missing predictions count as abstentions.
+    Reports BOTH issued-only accuracy and coverage-adjusted accuracy (abstentions count as failures).
+    """
+    known = (grid_y == 0) | (grid_y == 1)
+    g_ts = grid_ts[known]
+    g_y = grid_y[known]
+    n_known = int(len(g_y))
+    if n_known == 0:
+        return {"known_grid_points": 0, "issued_grid_points": 0, "abstained_grid_points": 0}
+
+    order = np.argsort(decision_ts, kind="mergesort")
+    dts = decision_ts[order]
+    dsc = np.asarray(decision_scores[order], dtype=np.float64)
+    dpr = np.asarray(decision_preds[order], dtype=bool)
+    dis = np.asarray(decision_issued[order], dtype=bool)
+
+    idx = np.searchsorted(dts, g_ts, side="right") - 1
+    has = idx >= 0
+    safe_idx = np.maximum(idx, 0)
+    age = np.where(has, g_ts - dts[safe_idx], expiry_sec + 1)
+    valid = has & (age <= expiry_sec) & dis[safe_idx] & np.isfinite(dsc[safe_idx])
+
+    yv = g_y[valid]
+    pv = dpr[safe_idx[valid]]
+    sv = dsc[safe_idx[valid]]
+
+    tp = int(np.sum((yv == 1) & pv))
+    tn = int(np.sum((yv == 0) & (~pv)))
+    fp = int(np.sum((yv == 0) & pv))
+    fn = int(np.sum((yv == 1) & (~pv)))
+    issued_n = tp + tn + fp + fn
+    abstained_n = n_known - issued_n
+    pos_all = int(np.sum(g_y == 1))
+    neg_all = n_known - pos_all
+
+    issued_acc = (tp + tn) / issued_n if issued_n > 0 else None
+    cov_adj_acc = (tp + tn) / n_known
+    sens = tp / max(1, tp + fn) if (tp + fn) > 0 else None
+    spec = tn / max(1, tn + fp) if (tn + fp) > 0 else None
+    bal_acc = 0.5 * (sens + spec) if (sens is not None and spec is not None) else None
+    prec = tp / max(1, tp + fp) if (tp + fp) > 0 else 0.0
+    f1 = (2.0 * tp) / max(1, 2 * tp + fp + fn)
+
+    return {
+        "known_grid_points": n_known,
+        "issued_grid_points": issued_n,
+        "abstained_grid_points": abstained_n,
+        "decision_coverage": round(issued_n / n_known, 5),
+        "positives_known": pos_all,
+        "tp": tp,
+        "tn": tn,
+        "fp": fp,
+        "fn": fn,
+        "issued_accuracy": round(issued_acc, 5) if issued_acc is not None else None,
+        "coverage_adjusted_accuracy": round(cov_adj_acc, 5),
+        "always_negative_accuracy": round(neg_all / n_known, 5),
+        "balanced_accuracy": round(bal_acc, 5) if bal_acc is not None else None,
+        "precision": round(prec, 5),
+        "recall": round(sens, 5) if sens is not None else None,
+        "f1": round(f1, 5),
+        "roc_auc": round(float(roc_auc_score(yv, sv)), 5) if len(np.unique(yv)) >= 2 else None,
+        "pr_auc": round(float(average_precision_score(yv, sv)), 5) if int(np.sum(yv == 1)) > 0 else None,
+        "passes_accuracy_gt_90": bool((issued_acc is not None and issued_acc > 0.90) and (cov_adj_acc > 0.90)),
+    }
+
+
+def build_policy_grid(
+    cal_scores: np.ndarray,
+    n_thresholds: int = 28,
+    include_confirm: bool = True,
+    include_hysteresis: bool = True,
+) -> list[dict]:
+    """Generate tie-safe runtime-precision candidate alert policies (Change 4)."""
+    valid = np.asarray(cal_scores, dtype=np.float32)
+    valid = valid[np.isfinite(valid)]
+    policies: list[dict] = [{"name": "no_warning", "kind": "no_warning", "threshold": 1.01}]
+    if len(valid) == 0:
+        return policies
+
+    qs = np.unique(
+        np.r_[
+            np.linspace(0.50, 0.95, max(6, n_thresholds // 3)),
+            np.linspace(0.955, 0.9995, n_thresholds),
+        ]
+    )
+    ths = sorted({round_firmware_threshold(float(x)) for x in np.quantile(valid, qs)}, reverse=True)
+    # Also ensure ultra-low threshold is tested for full-recall feasibility check
+    for extra in (0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80):
+        ths.append(round_firmware_threshold(extra))
+    uniq_ths = sorted(set(ths), reverse=True)
+
+    for th in uniq_ths:
+        policies.append({"name": f"single@{th:.4f}", "kind": "single_threshold", "threshold": th})
+
+    if include_confirm:
+        hi_cands = [round_firmware_threshold(x) for x in (0.90, 0.75, 0.60, 0.50, 0.40, 0.30)]
+        lo_cands = [round_firmware_threshold(x) for x in (0.45, 0.35, 0.25, 0.18, 0.12, 0.08)]
+        for hi in hi_cands:
+            for lo in lo_cands:
+                if lo < hi:
+                    policies.append(
+                        {
+                            "name": f"confirm@{hi:.2f}/{lo:.2f}",
+                            "kind": "confirm_new_reading",
+                            "threshold": hi,
+                            "th_lo": lo,
+                            "require_confirm": True,
+                        }
+                    )
+
+    if include_hysteresis:
+        for hi, lo, rst, sup in (
+            (0.60, 0.30, 0.15, 1800),
+            (0.50, 0.25, 0.12, 1800),
+            (0.45, 0.22, 0.10, 1800),
+            (0.40, 0.20, 0.10, 2700),
+            (0.35, 0.18, 0.08, 1800),
+            (0.75, 0.35, 0.15, 1800),
+        ):
+            policies.append(
+                {
+                    "name": f"hyst@{hi:.2f}/{lo:.2f}/r{rst:.2f}/s{sup}",
+                    "kind": "hysteresis_cooldown",
+                    "threshold": round_firmware_threshold(hi),
+                    "th_lo": round_firmware_threshold(lo),
+                    "th_reset": round_firmware_threshold(rst),
+                    "th_bypass": round_firmware_threshold(min(0.95, hi + 0.25)),
+                    "suppress_sec": sup,
+                    "require_confirm": True,
+                }
+            )
+    return policies
+
+
+def select_policy_chronological(
+    cal_evals: list[dict],
+    target_false_cap: float,
+) -> dict:
+    """Apply Change 4 selection rule on calibration-replayed policy results.
+
+    Rule:
+      1. Pass issued_acc > 0.90, cov_adj_acc > 0.90, all_episode_recall == 1.0, false_per_unit <= target_false_cap.
+         Minimize false_incidents, then duplicate_interruptions, then maximize p10 lead.
+      2. If none passes, report TARGET UNMET plus best_under_cap and lowest_burden_full_recall.
+    """
+    def _p10(entry: dict) -> float:
+        lt = entry["replay"].get("lead_time_local")
+        return float(lt["p10_sec"]) if lt else -1.0
+
+    def _fpu(entry: dict) -> float:
+        v = entry["replay"].get("false_per_unit")
+        return float(v) if v is not None else math.inf
+
+    def _rec(entry: dict) -> float:
+        v = entry["replay"].get("all_episode_recall")
+        return float(v) if v is not None else 0.0
+
+    passing = [
+        e
+        for e in cal_evals
+        if e["grid_metrics"].get("passes_accuracy_gt_90", False)
+        and _rec(e) >= 1.0 - 1e-12
+        and e["replay"]["episodes_missed_local"] == 0
+        and _fpu(e) <= target_false_cap
+    ]
+    if passing:
+        best = min(
+            passing,
+            key=lambda e: (
+                e["replay"]["false_local_incidents"],
+                e["replay"]["duplicate_interruptions"],
+                -_p10(e),
+            ),
+        )
+        return {
+            "target_status": "MET",
+            "selected": best,
+            "best_under_cap": best,
+            "lowest_burden_full_recall": best,
+        }
+
+    under_cap = [
+        e
+        for e in cal_evals
+        if e["grid_metrics"].get("passes_accuracy_gt_90", False) and _fpu(e) <= target_false_cap
+    ]
+    if not under_cap:
+        under_cap = [e for e in cal_evals if _fpu(e) <= target_false_cap]
+    best_under_cap = (
+        max(
+            under_cap,
+            key=lambda e: (
+                _rec(e),
+                -e["replay"]["false_local_incidents"],
+                -e["replay"]["duplicate_interruptions"],
+                _p10(e),
+            ),
+        )
+        if under_cap
+        else None
+    )
+
+    full_rec = [e for e in cal_evals if e["replay"]["episodes_missed_local"] == 0 and e["replay"]["all_in_scope_episodes"] > 0]
+    lowest_full = (
+        min(
+            full_rec,
+            key=lambda e: (
+                _fpu(e),
+                e["replay"]["duplicate_interruptions"],
+                -_p10(e),
+            ),
+        )
+        if full_rec
+        else None
+    )
+
+    return {
+        "target_status": "TARGET UNMET",
+        "selected": best_under_cap if best_under_cap is not None else cal_evals[0],
+        "best_under_cap": best_under_cap,
+        "lowest_burden_full_recall": lowest_full,
+    }
+
+
+def clustered_bootstrap_ci(
+    per_participant_replay: list[dict],
+    unit_hours: float = 24.0,
+    n_boot: int = 1000,
+    seed: int = 42,
+) -> dict:
+    """Participant-clustered 95% bootstrap CIs for episode recall and false-incident rate."""
+    k = len(per_participant_replay)
+    if k == 0:
+        return {"all_episode_recall_95ci": None, "false_per_unit_95ci": None}
+    rng = np.random.default_rng(seed)
+    all_ep = np.array([r["all_in_scope_episodes"] for r in per_participant_replay], dtype=np.float64)
+    warned = np.array([r["episodes_warned_local"] for r in per_participant_replay], dtype=np.float64)
+    false_c = np.array([r["false_local_incidents"] for r in per_participant_replay], dtype=np.float64)
+    hours = np.array([r["monitored_hours"] for r in per_participant_replay], dtype=np.float64)
+
+    rec_samples = []
+    fpu_samples = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, k, size=k)
+        ep_s = float(all_ep[idx].sum())
+        if ep_s > 0:
+            rec_samples.append(float(warned[idx].sum()) / ep_s)
+        h_s = float(hours[idx].sum())
+        if h_s > 0:
+            fpu_samples.append(float(false_c[idx].sum()) / (h_s / unit_hours))
+
+    return {
+        "all_episode_recall_95ci": [
+            round(float(np.percentile(rec_samples, 2.5)), 5),
+            round(float(np.percentile(rec_samples, 97.5)), 5),
+        ]
+        if rec_samples
+        else None,
+        "false_per_unit_95ci": [
+            round(float(np.percentile(fpu_samples, 2.5)), 4),
+            round(float(np.percentile(fpu_samples, 97.5)), 4),
+        ]
+        if fpu_samples
+        else None,
+    }

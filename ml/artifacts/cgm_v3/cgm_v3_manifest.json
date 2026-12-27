@@ -1,0 +1,28 @@
+{
+  "model_id": "cgm_v3_cgm_hgb",
+  "schema_version": 3,
+  "config_sha256": "b49602b74c48994462f7accec2654e93b7fb94fadadb1e5b5d084f4d5458bf9b",
+  "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+  "requires_clinical_validation": true,
+  "enabled_for_patient_alerts": false,
+  "selected_model": "cgm_hgb",
+  "delay_assumption_sec": 60,
+  "all_day_strict_policy": {
+    "name": "single@0.6486",
+    "kind": "single_threshold",
+    "threshold": 0.648622989654541
+  },
+  "all_day_strict_status": "TARGET UNMET",
+  "all_day_ref_policy": {
+    "name": "single@0.3262",
+    "kind": "single_threshold",
+    "threshold": 0.32618701457977295
+  },
+  "overnight_strict_policy": {
+    "name": "single@0.6486",
+    "kind": "single_threshold",
+    "threshold": 0.648622989654541
+  },
+  "overnight_strict_status": "TARGET UNMET",
+  "artifact_sha256": "190e020558236f434425648e0e6b2441bf3495ab360e539161737c67c7c31d18"
+}

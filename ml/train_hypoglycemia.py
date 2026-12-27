@@ -44,7 +44,8 @@ STEPS_TIME_OFFLINE_IDX = [7, 8, 9, 10, 11]
 HR_STEPS_TIME_OFFLINE_IDX = list(range(12))
 
 
-def _build_participant_events(data: dict) -> tuple[list[dict], list[tuple[int, int]]]:
+def _build_participant_events(data: dict, overnight_only: bool = True, tz_offset_sec: int = 0) -> tuple[list[dict], list[tuple[int, int]]]:
+    """Build reference episode inventory directly from observed episodes (independent of candidate windows)."""
     episodes = data["episodes"]
     timeline = data["timeline"]
     ep_eligible: set[int] = set()
@@ -65,17 +66,20 @@ def _build_participant_events(data: dict) -> tuple[list[dict], list[tuple[int, i
     events = []
     for ep in episodes:
         eid = int(ep["episode_id"])
-        # Only inventory overnight episodes (consistent with schedule) or episodes hit by overnight windows
         first_ts = int(ep["first_low_ts"])
-        if eid not in ep_eligible and eid not in ep_in_abstention:
+        hour = ((first_ts + int(tz_offset_sec)) % 86400) // 3600
+        in_ov = hour >= 22 or hour < 7
+        if overnight_only and not in_ov:
             continue
         prec_ts = ep.get("preceding_non_low_ts")
         events.append(
             {
                 "event_id": eid,
                 "onset_ts": first_ts,
+                "scope": "overnight" if in_ov else "daytime",
                 "eligible": eid in ep_eligible,
                 "missed_during_abstention": (eid in ep_in_abstention) and (eid not in ep_eligible),
+                "missed_no_candidate_window": (eid not in ep_eligible) and (eid not in ep_in_abstention),
                 "onset_uncertain": bool(ep.get("onset_uncertain", False)),
                 "preceding_non_low_to_onset_sec": (first_ts - int(prec_ts)) if prec_ts is not None else None,
             }

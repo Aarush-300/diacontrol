@@ -1,0 +1,4 @@
+{
+  "status": "BLOCKED_MISSING_RAW_DATA",
+  "detail": "Mayo raw archives (data/raw/my_seizure_gauge/17380899) or ml/cache/v2/ are absent in this checkout; skipping seizure v3 retraining (code ready to run once archives are placed)."
+}

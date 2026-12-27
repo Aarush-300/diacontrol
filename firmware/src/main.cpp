@@ -9,6 +9,11 @@
 #include "incident_fsm.h"
 #include "ble_service.h"
 
+// Research-only silent inference flag (never drives motor or escalation queue).
+#ifndef DC_RESEARCH_INFERENCE_ENABLED
+#define DC_RESEARCH_INFERENCE_ENABLED 0
+#endif
+
 namespace {
 dc_sensors::HardwareSensors g_sensors;
 dc_features::CausalFeaturePipeline g_features;
@@ -22,6 +27,11 @@ uint64_t g_last_15m_eval_min = 0;
 uint32_t g_sec_counter = 0;
 uint64_t g_motor_on_since_ms = 0;
 bool g_motor_state = false;
+
+// Research-only telemetry state (strictly isolated from patient alert FSM / motor / BLE outbox)
+float g_research_last_seizure_prob = -1.0f;
+float g_research_last_hypo_prob = -1.0f;
+uint32_t g_research_eval_count = 0;
 
 bool g_btn_stable = false;
 bool g_btn_last_raw = false;
@@ -147,16 +157,25 @@ void loop() {
         if ((g_sec_counter % 60U) == 0U) {
             uint8_t qf = 0;
             float sz_feats[13];
-            if (dc_models::SEIZURE_MODEL.enabled_for_patient_alerts &&
-                g_features.compute_seizure_features(sz_feats, qf)) {
-                float prob = dc_models::SEIZURE_MODEL.predict_proba(sz_feats);
-                if (prob >= dc_models::SEIZURE_MODEL.threshold) {
-                    uint16_t q15 = static_cast<uint16_t>(prob * 32767.0f);
-                    g_fsm.on_threshold_crossed(
-                        static_cast<uint8_t>(dc_protocol::ConditionFlags::SEIZURE_RISK),
-                        q15, now_ms, ts.current_unix_sec(now_ms), ts.synced
-                    );
+            bool sz_ready = g_features.compute_seizure_features(sz_feats, qf);
+            if (sz_ready) {
+                if (dc_models::SEIZURE_MODEL.enabled_for_patient_alerts) {
+                    float prob = dc_models::SEIZURE_MODEL.predict_proba(sz_feats);
+                    if (prob >= dc_models::SEIZURE_MODEL.threshold) {
+                        uint16_t q15 = static_cast<uint16_t>(prob * 32767.0f);
+                        g_fsm.on_threshold_crossed(
+                            static_cast<uint8_t>(dc_protocol::ConditionFlags::SEIZURE_RISK),
+                            q15, now_ms, ts.current_unix_sec(now_ms), ts.synced
+                        );
+                    }
                 }
+#if DC_RESEARCH_INFERENCE_ENABLED
+                else {
+                    // Silent research-only path: isolated from FSM, haptic motor, and BLE escalation queue.
+                    g_research_last_seizure_prob = dc_models::SEIZURE_MODEL.predict_proba(sz_feats);
+                    ++g_research_eval_count;
+                }
+#endif
             }
 
             // 15-minute cadence for nocturnal low-glucose risk
@@ -169,16 +188,24 @@ void loop() {
                 }
                 bool in_ov = ts.synced && is_in_overnight_window(lh, lm, ts.overnight_start_min, ts.overnight_end_min);
                 float hy_feats[9];
-                if (dc_models::HYPO_MODEL.enabled_for_patient_alerts &&
-                    g_features.compute_hypo_features(lh, lm, ts.synced, in_ov, hy_feats, qf)) {
-                    float prob = dc_models::HYPO_MODEL.predict_proba(hy_feats);
-                    if (prob >= dc_models::HYPO_MODEL.threshold) {
-                        uint16_t q15 = static_cast<uint16_t>(prob * 32767.0f);
-                        g_fsm.on_threshold_crossed(
-                            static_cast<uint8_t>(dc_protocol::ConditionFlags::NOCTURNAL_HYPO_RISK),
-                            q15, now_ms, ts.current_unix_sec(now_ms), ts.synced
-                        );
+                bool hy_ready = g_features.compute_hypo_features(lh, lm, ts.synced, in_ov, hy_feats, qf);
+                if (hy_ready) {
+                    if (dc_models::HYPO_MODEL.enabled_for_patient_alerts) {
+                        float prob = dc_models::HYPO_MODEL.predict_proba(hy_feats);
+                        if (prob >= dc_models::HYPO_MODEL.threshold) {
+                            uint16_t q15 = static_cast<uint16_t>(prob * 32767.0f);
+                            g_fsm.on_threshold_crossed(
+                                static_cast<uint8_t>(dc_protocol::ConditionFlags::NOCTURNAL_HYPO_RISK),
+                                q15, now_ms, ts.current_unix_sec(now_ms), ts.synced
+                            );
+                        }
                     }
+#if DC_RESEARCH_INFERENCE_ENABLED
+                    else {
+                        g_research_last_hypo_prob = dc_models::HYPO_MODEL.predict_proba(hy_feats);
+                        ++g_research_eval_count;
+                    }
+#endif
                 }
             }
         }

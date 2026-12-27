@@ -121,7 +121,45 @@ def write_model_card_v2(art: dict, out_md: Path) -> None:
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def export_v3_cgm_manifest(v3_eval_path: Path | None = None) -> Path | None:
+    """Export signed research-only CGM v3 contract & policy manifest without enabling patient alerts."""
+    target = v3_eval_path or (ROOT / "ml" / "artifacts" / "cgm_v3" / "evaluation_v3.json")
+    if not target.is_file():
+        return None
+    rep = json.loads(target.read_text(encoding="utf-8"))
+    win = rep["selected_model"]
+    wr = rep["model_comparison_grid_15m"][win]
+    manifest = {
+        "model_id": rep["model_id"],
+        "schema_version": 3,
+        "config_sha256": rep["config_sha256"],
+        "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+        "requires_clinical_validation": True,
+        "enabled_for_patient_alerts": False,
+        "selected_model": win,
+        "delay_assumption_sec": rep["delay_assumption_sec"],
+        "all_day_strict_policy": wr["all_day_strict"]["test_oof"]["policy"],
+        "all_day_strict_status": wr["all_day_strict"]["target_status"],
+        "all_day_ref_policy": wr["all_day_ref_2_per_24h"]["test_oof"]["policy"],
+        "overnight_strict_policy": wr["overnight_strict"]["test_oof"]["policy"],
+        "overnight_strict_status": wr["overnight_strict"]["target_status"],
+    }
+    manifest["artifact_sha256"] = canonical_hash(manifest)
+    out = target.parent / "cgm_v3_manifest.json"
+    out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return out
+
+
 def main() -> None:
+    import sys
+
+    if "--v3-cgm" in sys.argv:
+        out = export_v3_cgm_manifest()
+        if out is None:
+            raise FileNotFoundError("ml/artifacts/cgm_v3/evaluation_v3.json not found.")
+        print(f"Exported signed v3 CGM research manifest to {out.relative_to(ROOT)}")
+        return
+
     seizure_path = ARTIFACT_V2_DIR / "seizure_forecast_wrist_v2.json"
     hypo_path = ARTIFACT_V2_DIR / "nocturnal_low_glucose_wrist_hr_time_v2.json"
     seizure_art = json.loads(seizure_path.read_text(encoding="utf-8")) if seizure_path.exists() else None

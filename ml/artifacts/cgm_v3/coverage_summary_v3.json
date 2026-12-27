@@ -1,0 +1,18 @@
+{
+  "delay_assumption_sec": 60,
+  "participants": 37,
+  "total_observed_episodes": 4982,
+  "total_overnight_episodes": 1584,
+  "summary": {
+    "grid_15m_lead_1s": 4901,
+    "grid_15m_lead_5m": 4826,
+    "grid_5m_lead_1s": 4964,
+    "grid_5m_lead_5m": 4919,
+    "on_receipt_lead_1s": 4976,
+    "on_receipt_lead_5m": 4917,
+    "monitored_hours_all": 121736.95,
+    "monitored_hours_overnight": 45203.34,
+    "scheduled_span_hours_all": 132618.82,
+    "coverage_gap_hours_all": 10881.87
+  }
+}

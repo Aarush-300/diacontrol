@@ -128,6 +128,53 @@ int main() {
         assert(sz[12] >= 0.99f);
     }
 
+    // 6. Test 60s cooldown applies ONLY after local cancellation, NOT after uncancelled escalation
+    {
+        MemoryJournal j;
+        dc_fsm::IncidentController fsm(j, 3);
+        assert(fsm.on_threshold_crossed(2, 24000, 1000, 1700010000, true));
+        fsm.on_button_sample(true, 10000);
+        fsm.tick(10000, 1700010009, true);  // Cancelled at t=10s -> cooldown until t=70s
+        assert(!fsm.on_threshold_crossed(2, 24000, 69000, 1700010068, true));
+        assert(fsm.on_threshold_crossed(2, 24000, 70000, 1700010069, true));  // Allowed at +60s
+        fsm.tick(100000, 1700010099, true);  // Escalates at deadline=100s (no cancel!)
+        assert(j.pending.size() == 1);
+        // Immediate trigger at 100s (0s after escalation) must be ALLOWED
+        assert(fsm.on_threshold_crossed(2, 24000, 100000, 1700010099, true));
+    }
+
+    // 7. Test reboot recovery with trusted clock < 30s resumes remaining window
+    {
+        MemoryJournal j;
+        dc_fsm::IncidentRecord saved{};
+        saved.incident_seq = 12;
+        saved.onset_unix_sec = 1700020000;
+        saved.state = dc_fsm::IncidentState::WARNING_ACTIVE;
+        j.save_active(saved);
+        dc_fsm::IncidentController fsm(j, 3);
+        fsm.recover_on_boot(500, 1700020020, true);  // 20s elapsed < 30s
+        assert(fsm.is_warning_active());
+        assert(j.pending.empty());
+        fsm.tick(10499, 1700020029, true);
+        assert(fsm.is_warning_active());
+        fsm.tick(10500, 1700020030, true);
+        assert(j.pending.size() == 1);
+    }
+
+    // 8. Test queue full sets queue_degraded flag
+    {
+        MemoryJournal j;
+        dc_fsm::IncidentController fsm(j, 3);
+        uint64_t t = 1000;
+        for (size_t i = 0; i < dc_fsm::IncidentController::MAX_PENDING_SLOTS + 1; ++i) {
+            assert(fsm.on_threshold_crossed(2, 20000, t, 1700030000 + (uint32_t)(t / 1000), true));
+            fsm.tick(t + 30000, 1700030000 + (uint32_t)((t + 30000) / 1000), true);
+            t += 35000;
+        }
+        assert(fsm.is_queue_degraded());
+        assert(j.pending.size() == dc_fsm::IncidentController::MAX_PENDING_SLOTS);
+    }
+
     printf("ALL FIRMWARE HOST UNIT TESTS PASSED\n");
     return 0;
 }

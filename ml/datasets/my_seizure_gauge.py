@@ -19,7 +19,10 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
-import pyarrow.csv as pacsv
+try:
+    import pyarrow.csv as pacsv
+except ImportError:  # Optional when running unit tests without raw Mayo archives
+    pacsv = None
 
 ROOT = Path(__file__).resolve().parents[1].parent
 RAW_BASE = ROOT / "data" / "raw" / "my_seizure_gauge" / "17380899"
@@ -142,6 +145,8 @@ def _parse_1hz_hr_from_zip(zf: zipfile.ZipFile) -> tuple[int, np.ndarray] | None
     fs = float(raw[nl1 + 1 : nl2].decode("utf-8", errors="ignore").strip().split(",")[0])
     if abs(fs - 1.0) > 0.05 or nl2 + 1 >= len(raw):
         return None
+    if pacsv is None:
+        raise ImportError("pyarrow is required to parse raw Mayo Empatica E4 archives.")
     tbl = pacsv.read_csv(io.BytesIO(raw[nl2 + 1 :]), read_options=pacsv.ReadOptions(autogenerate_column_names=True))
     vals = tbl.column(0).to_numpy(zero_copy_only=False).astype(np.float32)
     return (t0, vals) if vals.size > 0 else None
@@ -161,6 +166,8 @@ def _parse_1hz_acc_enmo_from_zip(zf: zipfile.ZipFile) -> tuple[int, np.ndarray] 
     fs = int(round(float(raw[nl1 + 1 : nl2].decode("utf-8", errors="ignore").strip().split(",")[0])))
     if fs <= 0 or nl2 + 1 >= len(raw):
         return None
+    if pacsv is None:
+        raise ImportError("pyarrow is required to parse raw Mayo Empatica E4 archives.")
     tbl = pacsv.read_csv(io.BytesIO(raw[nl2 + 1 :]), read_options=pacsv.ReadOptions(autogenerate_column_names=True))
     if tbl.num_columns < 3 or tbl.num_rows < fs:
         return None

@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "sample_rate_hz": {
     "imu_acquisition_hz": 50,
     "ppg_acquisition_hz": 50,
@@ -64,6 +64,22 @@
       "decouple_hr_minute_from_acc": true,
       "prohibited_inputs": ["cgm_history", "insulin", "meals", "retrospective_sleep_stages", "future_samples", "uncalibrated_step_proxy"],
       "disclaimer": "Risk pattern only; does not measure blood glucose or replace CGM."
+    },
+    "cgm_hypoglycemia_v3": {
+      "model_id": "cgm_v3_receipt_causal",
+      "variant": "android_cgm_assisted_research_only",
+      "cadence_sec": 900,
+      "expiry_sec": 900,
+      "horizon_min": 30,
+      "max_reading_age_sec": 900,
+      "target_threshold_mmol_l": 3.9,
+      "required_signals": ["timestamped_cgm_mmol_l", "receipt_timestamp_sec"],
+      "feature_count": 55,
+      "leakage_policy": "receipt_and_measurement_ts_le_decision_ts_only",
+      "trailing_bin_rule": "right_closed_right_labeled",
+      "prohibited_inputs": ["future_samples", "future_followup_coverage", "event_ids"],
+      "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+      "disclaimer": "Research-only CGM-assisted risk forecast; not cleared for autonomous alerts or dosing."
     }
   }
 }
