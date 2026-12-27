@@ -150,8 +150,46 @@ def export_v3_cgm_manifest(v3_eval_path: Path | None = None) -> Path | None:
     return out
 
 
+def export_v4_cgm_manifest(v4_eval_path: Path | None = None) -> Path | None:
+    """Export signed research-only CGM V4 contract & policy manifest without enabling patient alerts."""
+    target = v4_eval_path or (ROOT / "ml" / "artifacts" / "cgm_v4" / "evaluation_v4.json")
+    if not target.is_file():
+        return None
+    rep = json.loads(target.read_text(encoding="utf-8"))
+    v4 = rep["section4_strict_nested_v4"]
+    manifest = {
+        "model_id": rep["model_id"],
+        "schema_version": 4,
+        "config_sha256": rep["config_sha256"],
+        "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+        "requires_clinical_validation": True,
+        "enabled_for_patient_alerts": False,
+        "training_schedule": "on_receipt",
+        "inference_schedule": "on_receipt",
+        "expiry_sec": 900,
+        "max_reading_age_sec": 900,
+        "v3_exact_reproduction_matched": rep["v3_exact_reproduction_matched"],
+        "exported_policy": rep["exported_policy"],
+        "first_milestone_status": v4["milestones"]["first_milestone_status"],
+        "final_milestone_status": v4["milestones"]["final_milestone_status"],
+        "source_hashes": rep["source_hashes"],
+        "split_manifest_sha256": canonical_hash(rep["split_manifest"]),
+    }
+    manifest["artifact_sha256"] = canonical_hash(manifest)
+    out = target.parent / "cgm_v4_manifest.json"
+    out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return out
+
+
 def main() -> None:
     import sys
+
+    if "--v4-cgm" in sys.argv:
+        out = export_v4_cgm_manifest()
+        if out is None:
+            raise FileNotFoundError("ml/artifacts/cgm_v4/evaluation_v4.json not found.")
+        print(f"Exported signed V4 CGM research manifest to {out.relative_to(ROOT)}")
+        return
 
     if "--v3-cgm" in sys.argv:
         out = export_v3_cgm_manifest()

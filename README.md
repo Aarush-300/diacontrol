@@ -40,6 +40,37 @@ This writes clean v3 artifacts under `ml/artifacts/cgm_v3/` ([report](ml/artifac
 
 > **Historical baseline:** The older `ml/train_cgm.py` / [ml/artifacts/cgm/evaluation.json](ml/artifacts/cgm/evaluation.json) outputs are preserved solely for reproducibility; they contained left-labeled 15-minute bin leakage on `465,160 / 474,878` rows (`ewma_diff`, `bg_z24h`, `low_frac_24h`, `low_frac_6h`).
 
+## Train the CGM Precision Model v4 (Ongoing-Low Gating & Trajectory Recovery)
+
+To run the strictly nested, receipt-aware v4 CGM 30-minute hypoglycemia precision pipeline (`cgm_v4_v4f_uniform_uncal+isotonic`, preserving `ml/artifacts/cgm_v3/` untouched):
+
+```sh
+python -m ml.train_cgm_v4
+python -m ml.export_artifacts --v4-cgm
+python -m ml.tests.test_v4_evaluation
+```
+
+V4 extends the `55` causal v3 features with `24` trajectory-recovery features (`79` total), separates ongoing lows (`bg < 3.9 mmol/L`) from stale CGM gaps, and adds hysteresis (`reset_th`), minimum wait (`min_wait_sec`), and optional confirm-on-new-reading / override policy logic in [ml/cgm_v4/](ml/cgm_v4/) (mirrored in [CgmReplayAdapter.kt](android/app/src/main/java/com/diacontrol/wearable/cgm/CgmReplayAdapter.kt); Gradle build not run in this environment).
+
+Outputs written under `ml/artifacts/cgm_v4/`: [report](ml/artifacts/cgm_v4/cgm_v4_report.md), [evaluation](ml/artifacts/cgm_v4/evaluation_v4.json), and [signed manifest](ml/artifacts/cgm_v4/cgm_v4_manifest.json). Participant-level ledgers (`*ledger*.csv`), golden traces (`*trace*.json`), and serialized models (`*.joblib`) stay outside Git via `.gitignore`.
+
+Across all `37` participants (`121,736.95` monitored hours, `4,982` all-day / `1,584` overnight episodes; V3 baseline reproduced exactly: `true`):
+
+| Metric | V3 `grid_15m` | V3 `on_receipt` | V4 strict nested `on_receipt` |
+|---|---:|---:|---:|
+| Raw `native` TP / FP / FN / TN | 3,043 / 3,808 / 6,236 / 460,986 | 8,434 / 11,009 / 13,752 / 1,128,372 | 9,376 / 13,926 / 12,810 / 1,125,455 |
+| Raw `native` Prec / Rec / F1 / Acc | 44.42% / 32.79% / 37.73% / 97.88% | 43.38% / 38.02% / 40.52% / 97.87% | 40.24% / 42.26% / 41.22% / 97.70% |
+| Raw `native` ROC-AUC / PR-AUC / ECE | 0.95067 / 0.36174 / 0.001219 | 0.95336 / 0.37463 / 0.001740 | 0.95428 / 0.37241 / 0.000708 |
+| Episodes warned / total (Recall) | 2,870 / 4,982 (57.61%) | 4,265 / 4,982 (85.61%) | 3,978 / 4,982 (79.85%) |
+| False / 24h · False+Dup / 24h | 2.0568 · 2.1371 | 5.2881 · 6.2379 | 1.3897 · 1.4486 |
+| First-hit precision (dup-incl) | 20.93% | 11.88% | 35.12% |
+| Overnight False+Dup / 9h (all-day / overnight policy) | — | 2.2938 (84.53%) | 0.4587 (77.90%) / 0.7235 (80.24%) |
+| Local lead (p10 / median) | 120 s / 540 s | 240 s / 840 s | 240 s / 840 s |
+
+- **Exported reference policy:** `hyst@0.255/r0.2/w900` (`ongoing_low_mode="inhibit_reset_state"`), reaching `4,081 / 4,982` (`81.92%`) recall at `1.4948` false+dup/24h (`FHP = 34.99%`) under `delay_1m`.
+- **Milestones (unrounded):** First Milestone **`UNMET`** · Final Milestone **`UNMET`**.
+- **Release status:** **`DISABLED_UNVALIDATED_OFFLINE_ONLY`** (`enabled_for_patient_alerts: false`). See [docs/CGM_PRECISION_PLAN_V4.md](docs/CGM_PRECISION_PLAN_V4.md) for full plan criteria and remaining gaps.
+
 The legacy pipelines use [My Seizure Gauge](https://zenodo.org/records/17380899) and [HUPA-UCM](https://data.mendeley.com/datasets/3hbcscwz44/1). Dataset manifests are in [data/manifests](data/manifests). Raw recordings, training caches and local secrets belong outside Git. The ML tests compile the firmware parity runner when g++ is available. Two integration tests also require the optional legacy data.
 
 See the [hardware guide](docs/HARDWARE_WIRING_AND_POWER.md) and [deployment guide](docs/DEPLOYMENT_AND_PROVIDERS.md) for the band and backend. Use [the environment template](ops/.env.example) for local backend configuration.

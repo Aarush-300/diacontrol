@@ -1,0 +1,30 @@
+{
+  "model_id": "cgm_v4_v4f_uniform_uncal+isotonic",
+  "schema_version": 4,
+  "config_sha256": "1b23b23b1cb82f4855743905691172624962a015fd16481a001ce8f5cb545374",
+  "release_status": "DISABLED_UNVALIDATED_OFFLINE_ONLY",
+  "requires_clinical_validation": true,
+  "enabled_for_patient_alerts": false,
+  "training_schedule": "on_receipt",
+  "inference_schedule": "on_receipt",
+  "expiry_sec": 900,
+  "max_reading_age_sec": 900,
+  "v3_exact_reproduction_matched": true,
+  "exported_policy": {
+    "name": "hyst@0.255/r0.2/w900",
+    "kind": "hysteresis",
+    "threshold": 0.255,
+    "reset_th": 0.2,
+    "min_wait_sec": 900,
+    "ongoing_low_mode": "inhibit_reset_state"
+  },
+  "first_milestone_status": "UNMET",
+  "final_milestone_status": "UNMET",
+  "source_hashes": {
+    "brist1d_open_zip_sha256": "75f97e67c929f433b6c1902b31326b5c1f742191006cefb4d510ff904b8bae03",
+    "uom_glucose_files_count": 17,
+    "v3_evaluation_sha256": "b22f883278e5ee14de49d411b13062afbeb2737c5f6b822fef77d8e890b5e622"
+  },
+  "split_manifest_sha256": "7a1b558ad2ea52b603282142a665e9c47cca908418e633f58a22d3fac895108f",
+  "artifact_sha256": "f0904f20dae2c04c34ccc08e97e1b072ec91e1b1b84e3e74cb9c279b2dc5a3fb"
+}

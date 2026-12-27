@@ -8,6 +8,8 @@
 /csv data/
 /ml/cache/
 /ml/artifacts/episode_coverage.csv
+/ml/artifacts/cgm_v4/*ledger*.csv
+/ml/artifacts/cgm_v4/*trace*.json
 *.zip
 *.npz
 *.joblib
