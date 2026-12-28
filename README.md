@@ -2,6 +2,7 @@
 
 Research prototype implementing the Seeed Studio XIAO ESP32-S3 wearable, BLE 5.0 GATT protocol, native Kotlin Android companion/caregiver app, FastAPI backend with PostgreSQL transactional outbox and provider integrations (FCM, Twilio SMS + India DLT, WhatsApp Business, signed allowlisted home webhooks), and offline ML pipelines trained on **My Seizure Gauge (Zenodo 17380899)** and **HUPA-UCM Diabetes Dataset v1 (DOI: 10.17632/3hbcscwz44.1)**.
 
+
 ## Repository Structure
 - `protocol/` — Single-source-of-truth BLE v1 packet layout, state machine, feature schemas, OpenAPI 3.1 spec, and `codegen.py`.
 - `firmware/` — PlatformIO C++ firmware for `seeed_xiao_esp32s3` (50 Hz MPU6050 + MAX30102 acquisition, causal features, two model runners, 30s monotonic cancel window, NVS journal, encrypted BLE GATT peripheral, USB diagnostics) + host unit tests.
