@@ -205,7 +205,7 @@ fun PatientHomeScreen(
     val incidents by db.incidentDao().observeRecent().collectAsState(initial = emptyList())
 
     var bandMac by remember { mutableStateOf(prefs.bandMacAddress ?: "") }
-    var bandSerial by remember { mutableStateOf("XIAO-S3-001") }
+    var bandSerial by remember { mutableStateOf("ESP32-001") }
     var replaceExisting by remember { mutableStateOf(false) }
     var cgName by remember { mutableStateOf("") }
     var cgPhone by remember { mutableStateOf("") }

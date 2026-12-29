@@ -10,7 +10,7 @@ Autonomous patient-facing medical alerts are **DISABLED BY DEFAULT** across ever
 1. **Cross-device sensor domain shift:**
    - Seizure models were trained on **Empatica E4** (`HR.csv` BVP-derived 1 Hz HR + `ACC.csv` 32 Hz triaxial accelerometer).
    - Nocturnal low-glucose models were trained on **Fitbit Ionic** (1-min HR + steps) and **FreeStyle Libre 2** CGM (`Raw_Data`).
-   - Signal transfer to the assembled **Seeed XIAO ESP32-S3 + MAX30102 + MPU6050** wrist enclosure has **not** been empirically verified.
+   - Signal transfer to the assembled **ESP32 (`esp32dev`) + MAX30102 + MPU6050** wrist enclosure has **not** been empirically verified.
 2. **Short warning budget vs relay delay:**
    - A 1–3 minute seizure forecast minus the mandatory 30-second wearer cancel window and ~15-second BLE/HTTPS/provider relay leaves ~15–135 seconds of usable caregiver warning.
 3. **No wrist-only glucose measurement claim:**
@@ -20,7 +20,7 @@ Autonomous patient-facing medical alerts are **DISABLED BY DEFAULT** across ever
 
 ## 3. Prerequisites Before Enabling Any Condition
 Before a clinical/product release owner flips `enabled_for_patient_alerts` or `RELEASE_AUTONOMOUS_MEDICAL_ALERTS_ENABLED`:
-1. Prospective paired validation on the actual assembled XIAO ESP32-S3 + MAX30102 + MPU6050 enclosure in the intended target population.
+1. Prospective paired validation on the actual assembled ESP32 (`esp32dev`) + MAX30102 + MPU6050 enclosure in the intended target population.
 2. End-to-end latency, BLE reconnect, Doze/background wakeup, and battery life characterization across target Android OEMs and OS versions (Android 10–15).
 3. Formal clinical risk analysis (acceptable missed-event rate vs false-alarm burden per night/day) and applicable regulatory clearance/approval.
 4. Separate release sign-off per condition (`seizure_forecast` independently of `nocturnal_low_glucose`).

@@ -272,7 +272,7 @@ def run_training(force_rebuild_cache: bool = False) -> dict:
         "chronological_personalized_evaluation": personalized_eval,
         "limitations": [
             "Deployable model uses HR and configured overnight schedule only; Fitbit steps kept as offline comparator.",
-            "Trained on Fitbit Ionic HR and FreeStyle Libre 2 CGM; hardware transfer to XIAO MAX30102 is unverified.",
+            "Trained on Fitbit Ionic HR and FreeStyle Libre 2 CGM; hardware transfer to ESP32 MAX30102 is unverified.",
             "Does not measure blood glucose or replace CGM.",
             "Autonomous medical escalation remains disabled until release-owner sensitivity/burden targets and clinical verification are met.",
         ],

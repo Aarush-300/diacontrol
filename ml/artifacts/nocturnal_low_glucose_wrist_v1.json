@@ -1580,7 +1580,7 @@
     }
   ],
   "limitations": [
-    "Trained on Fitbit Ionic 1-min HR/steps and FreeStyle Libre 2 15-min CGM; transfer to XIAO MAX30102 + MPU6050 is unverified.",
+    "Trained on Fitbit Ionic 1-min HR/steps and FreeStyle Libre 2 15-min CGM; transfer to ESP32 MAX30102 + MPU6050 is unverified.",
     "Does not measure blood glucose or replace CGM.",
     "Autonomous medical escalation is disabled until clinical and hardware validation completes."
   ],

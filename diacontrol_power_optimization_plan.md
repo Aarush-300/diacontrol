@@ -3,17 +3,17 @@
 > **Workspace Discovery Note:** Before applying edits, execute **Phase 0** to map the exact file paths, build system, and libraries in the local clone of `https://github.com/Aarush-300/diacontrol`.
 
 ## Objective & Architecture Constraints
-Refactor the DiaControl ESP32 / XIAO ESP32-S3 firmware from continuous 50 Hz polling into a duty-cycled, low-power wearable architecture targeting ~75–85% MCU sleep residency without breaking cancel-button responsiveness, PPG/IMU signal quality, `CgmReplayAdapter` BLE streaming, or emergency escalation.
+Refactor the DiaControl ESP32 (`esp32dev`) firmware from continuous 50 Hz polling into a duty-cycled, low-power wearable architecture targeting ~75–85% MCU sleep residency without breaking cancel-button responsiveness, PPG/IMU signal quality, `CgmReplayAdapter` BLE streaming, or emergency escalation.
 
 | Parameter | Target Value | Notes / Guardrails |
 | :--- | :--- | :--- |
 | Sensing Duty Cycle | ~5 s active burst every 15–30 s | Configurable via `config.h` constants; discard sensor warm-up samples before inference |
-| Active CPU Clock | `80 MHz` | Minimum safe clock for active BLE/Wi-Fi on ESP32 & ESP32-S3 |
+| Active CPU Clock | `80 MHz` | Minimum safe clock for active BLE/Wi-Fi on ESP32 |
 | I²C Bus Clock | `400 kHz` (`400000`) | Must be called **after** all sensor `.begin()` calls |
 | MAX30102 LED Current | `0x1F` (~6.2–6.4 mA) | Shut down between bursts; clear FIFO on wake |
 | MPU-6050 Idle State | Sleep enabled (`true`) | Wait ~35–50 ms after wake before reading gyro |
 | Haptic Driver | DRV2605 @ I²C `0x5A` | Replaces raw MOSFET on `D1`/`GPIO2`; 30,500 ms hard watchdog |
-| Cancel Button Wake | `GPIO 4` (ESP32) / `D0` (XIAO ESP32-S3) | Level-triggered wake + retained pull-up during Light Sleep |
+| Cancel Button Wake | `GPIO 4` (`esp32dev`) | Level-triggered wake + retained pull-up during Light Sleep |
 | BLE Intervals | `100–200 ms` | Adv: `160–320` (0.625 ms units); Conn: `80–160` (1.25 ms units) |
 | Wi-Fi Policy | Off at boot (`WIFI_OFF`) | On-demand bring-up **only** for unacknowledged nocturnal emergency |
 
@@ -23,7 +23,7 @@ Refactor the DiaControl ESP32 / XIAO ESP32-S3 firmware from continuous 50 Hz pol
 Before modifying any files, inspect the repository and record the exact answers to these checks:
 
 1. **Build System & Framework:** Inspect `platformio.ini`, `CMakeLists.txt`, `sdkconfig*`, or `.ino` sketch layout. Determine whether the firmware uses pure Arduino-ESP32, ESP-IDF, or PlatformIO hybrid (`arduino` + `espidf`), and whether `CONFIG_PM_ENABLE` and `CONFIG_FREERTOS_USE_TICKLESS_IDLE` are enabled in the active SDK configuration.
-2. **Board Targets & Pin Definitions:** Locate board headers / pin configs for standard ESP32 vs. Seeed XIAO ESP32-S3 (confirm `D0` resolves to `GPIO1` and legacy haptic MOSFET was `D1`/`GPIO2`).
+2. **Board Targets & Pin Definitions:** Locate board headers / pin configs for classic ESP32 (`esp32dev`, `GPIO4` button, `GPIO21`/`GPIO22` I²C, optional legacy MOSFET `GPIO2`).
 3. **Existing Sensor & Radio Libraries:** Identify the exact libraries in use:
    * MAX30102 (e.g., `SparkFun MAX3010x` vs. custom driver)
    * MPU-6050 (e.g., `Adafruit_MPU6050` using `enableSleep()` vs. `I2Cdev` using `setSleepEnabled()`)
@@ -36,13 +36,9 @@ Before modifying any files, inspect the repository and record the exact answers 
 ## Phase 1: Configuration, Board Pinout & Dependency Alignment
 1. **Add DRV2605 Dependency:** Add `adafruit/Adafruit DRV2605 Library` (or equivalent pinned version matching the repo's dependency style) to `platformio.ini` / `library.json`.
 2. **Centralize Power & Hardware Constants (`power_config.h` or existing `config.h`):**
-   * Board-conditional cancel button pin:
+   * Cancel button pin (`esp32dev`):
      ```cpp
-     #if defined(ARDUINO_XIAO_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32S3)
-       constexpr gpio_num_t PIN_CANCEL_BTN = static_cast<gpio_num_t>(D0); // GPIO1 on XIAO ESP32-S3
-     #else
-       constexpr gpio_num_t PIN_CANCEL_BTN = GPIO_NUM_4;
-     #endif
+     constexpr gpio_num_t PIN_CANCEL_BTN = GPIO_NUM_4;
      ```
    * Timing & duty-cycle constants:
      * `SENSING_SAMPLE_RATE_HZ = 50`
@@ -56,7 +52,7 @@ Before modifying any files, inspect the repository and record the exact answers 
      * `DRV2605_I2C_ADDR = 0x5A`
      * `HAPTIC_HARD_WATCHDOG_MS = 30500`
      * Compile-time actuator selector: `#define DRV2605_USE_LRA 0` (defaults to `useERM()`, switchable to `useLRA()` via build flag).
-     * Debug escape hatch: `#ifdef DIACONTROL_DISABLE_LIGHT_SLEEP` to keep USB-CDC serial alive on XIAO ESP32-S3 during bench debugging.
+     * Debug escape hatch: `#ifdef DIACONTROL_DISABLE_LIGHT_SLEEP` to keep USB serial alive during bench debugging.
 3. **Remove Legacy MOSFET Pin Drive:** Remove direct `pinMode`/`digitalWrite`/`ledcWrite` calls on `D1`/`GPIO2` for haptics (or isolate behind `#ifdef USE_LEGACY_MOSFET_HAPTIC` if backward bench compatibility is needed).
 
 ---
@@ -114,12 +110,12 @@ Create or update dedicated sensor/actuator wrappers with clean `enterSleep()` / 
      ```cpp
      esp_pm_config_t pm_cfg = {
          .max_freq_mhz = 80,
-         .min_freq_mhz = 40, // or XTAL freq (40 MHz on ESP32/ESP32-S3)
+         .min_freq_mhz = 40, // XTAL freq (40 MHz on ESP32)
          .light_sleep_enable = true
      };
      ESP_ERROR_CHECK(esp_pm_configure(&pm_cfg));
      ```
-   * Ensure BLE modem sleep is enabled in SDK config (`CONFIG_BT_LE_SLEEP_ENABLE=y` on ESP32-S3 / `CONFIG_BTDM_CTRL_MODEM_SLEEP=y` on ESP32).
+   * Ensure BLE modem sleep is enabled in SDK config (`CONFIG_BTDM_CTRL_MODEM_SLEEP=y` on ESP32).
 
 ---
 
@@ -153,7 +149,7 @@ Replace the continuous 50 Hz `loop()` with an explicit finite state machine (`WA
 ## Phase 6: Verification, Build Matrix & Regression Checklist
 Execute and report results for every check before concluding:
 
-1. **Compile Both Targets:** Build cleanly for both standard **ESP32** (`GPIO 4`) and **XIAO ESP32-S3** (`D0`), with zero new compiler warnings, verifying both ERM and LRA build flags.
+1. **Compile Target:** Build cleanly for **`esp32dev`** (`GPIO 4`), with zero new compiler warnings, verifying both ERM and LRA build flags.
 2. **Static Safety & Logic Audit:**
    * Verify `Wire.setClock(400000)` executes **after** all `.begin()` calls.
    * Verify no code path leaves MAX30102 awake, MPU-6050 awake, or DRV2605 out of standby prior to entering sleep.

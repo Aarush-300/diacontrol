@@ -23,8 +23,8 @@ python protocol/codegen.py
    (Original v1 baseline artifacts remain preserved in `ml/artifacts/` for before/after comparison.)
 
 ### Firmware (`firmware/`)
-- Toolchain: PlatformIO (`espressif32@6.5.0`, board `seeed_xiao_esp32s3`, Arduino core).
-- Compile ESP32-S3 firmware:
+- Toolchain: PlatformIO (`espressif32@6.5.0`, board `esp32dev`, Arduino core).
+- Compile ESP32 (`esp32dev`) firmware:
   ```powershell
   & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run -d firmware
   ```

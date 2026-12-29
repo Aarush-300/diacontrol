@@ -3,7 +3,7 @@ info:
   title: DiaControl Closed-Loop Wearable API
   version: 1.0.0
   description: >
-    Backend API for the XIAO ESP32-S3 Seizure & Nocturnal Low-Glucose Predictive Wristband.
+    Backend API for the ESP32 (`esp32dev`) Seizure & Nocturnal Low-Glucose Predictive Wristband.
     Enforces durable incident idempotency, patient-to-caregiver ACLs, per-channel outbox
     delivery, provider callback verification, and separated home-access approval.
 servers:

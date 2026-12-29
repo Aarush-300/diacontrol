@@ -4,22 +4,12 @@
 
 namespace dc_board {
 
-#if defined(ARDUINO_XIAO_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32S3)
-// Seeed Studio XIAO ESP32-S3 pin assignments
-constexpr int PIN_I2C_SDA = 5;       // D4 / GPIO5
-constexpr int PIN_I2C_SCL = 6;       // D5 / GPIO6
-constexpr int PIN_CANCEL_BTN = 1;    // D0 / GPIO1 -> tactile button to GND with INPUT_PULLUP
-#ifdef USE_LEGACY_MOSFET_HAPTIC
-constexpr int PIN_MOTOR_DRV = 2;     // D1 / GPIO2 -> legacy MOSFET gate (disabled by default)
-#endif
-#else
-// Classic ESP32 DevKit pin assignments
+// Classic ESP32 DevKit (esp32dev) pin assignments
 constexpr int PIN_I2C_SDA = 21;      // Default ESP32 SDA
 constexpr int PIN_I2C_SCL = 22;      // Default ESP32 SCL
 constexpr int PIN_CANCEL_BTN = 4;    // GPIO4 -> tactile button to GND with INPUT_PULLUP
 #ifdef USE_LEGACY_MOSFET_HAPTIC
 constexpr int PIN_MOTOR_DRV = 2;     // Optional legacy MOSFET bench pin (disabled by default)
-#endif
 #endif
 
 constexpr uint32_t I2C_CLOCK_HZ = dc_power::I2C_FAST_CLOCK_HZ;

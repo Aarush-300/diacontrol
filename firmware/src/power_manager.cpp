@@ -12,11 +12,7 @@
 
 #if defined(CONFIG_PM_ENABLE) && defined(CONFIG_FREERTOS_USE_TICKLESS_IDLE)
 #if ESP_IDF_VERSION_MAJOR < 5
-#if defined(CONFIG_IDF_TARGET_ESP32S3)
-#include <esp32s3/pm.h>
-#elif defined(CONFIG_IDF_TARGET_ESP32)
 #include <esp32/pm.h>
-#endif
 #endif
 #define DC_AUTO_PM_AVAILABLE 1
 #else
@@ -58,12 +54,6 @@ void PowerManager::init_cpu_and_pm() {
 #if DC_AUTO_PM_AVAILABLE
 #if ESP_IDF_VERSION_MAJOR >= 5
     esp_pm_config_t pm_cfg = {
-        .max_freq_mhz = static_cast<int>(dc_power::CPU_ACTIVE_FREQ_MHZ),
-        .min_freq_mhz = static_cast<int>(dc_power::CPU_MIN_FREQ_MHZ),
-        .light_sleep_enable = true
-    };
-#elif defined(CONFIG_IDF_TARGET_ESP32S3)
-    esp_pm_config_esp32s3_t pm_cfg = {
         .max_freq_mhz = static_cast<int>(dc_power::CPU_ACTIVE_FREQ_MHZ),
         .min_freq_mhz = static_cast<int>(dc_power::CPU_MIN_FREQ_MHZ),
         .light_sleep_enable = true
@@ -127,7 +117,7 @@ WakeReason PowerManager::sleep_cycle(
     uint64_t t0 = monotonic_ms();
 
 #if defined(DIACONTROL_DISABLE_LIGHT_SLEEP)
-    // Bench debug escape hatch: keeps USB-CDC serial alive on XIAO ESP32-S3.
+    // Bench debug escape hatch: keeps USB serial alive during sleep testing.
     (void)ble_connected;
     uint32_t notified = ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(sleep_ms));
     slept_ms_out = monotonic_ms() - t0;

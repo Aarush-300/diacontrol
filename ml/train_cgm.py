@@ -619,7 +619,7 @@ def run_training(
             f"- **Median Lead Time:** `{ep['lead_time_local_sec']['median_sec']} s`" if ep.get("lead_time_local_sec") else "- **Median Lead Time:** N/A",
             "",
             "## Note",
-            "- Requires live CGM input; **not** compatible with the CGM-free ESP32-S3 wristband standalone mode (`nocturnal_low_glucose_wrist_hr_time_v2`).",
+            "- Requires live CGM input; **not** compatible with the CGM-free ESP32 wristband standalone mode (`nocturnal_low_glucose_wrist_hr_time_v2`).",
         ]
     )
     (out_dir / "cgm_hypoglycemia_v1.md").write_text("\n".join(card_lines) + "\n", encoding="utf-8")

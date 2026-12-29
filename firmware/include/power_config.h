@@ -20,7 +20,7 @@ constexpr uint32_t SLEEP_INTERVAL_MS = 20000;  // Configurable: 15000..30000 ms
 // Clocks, sensor power & haptic actuator constants
 // ---------------------------------------------------------------------------
 constexpr uint32_t CPU_ACTIVE_FREQ_MHZ = 80;
-constexpr uint32_t CPU_MIN_FREQ_MHZ = 40;      // XTAL frequency for ESP32 / ESP32-S3 auto-PM
+constexpr uint32_t CPU_MIN_FREQ_MHZ = 40;      // XTAL frequency for ESP32 auto-PM
 constexpr uint32_t I2C_FAST_CLOCK_HZ = 400000;
 
 constexpr uint8_t MAX30102_LED_BRIGHTNESS = 0x1F;  // ~6.2-6.4 mA (Red & IR)
@@ -52,14 +52,10 @@ constexpr uint32_t BUTTON_ENROLL_HOLD_MS = 5000;
 constexpr uint32_t ENROLL_WINDOW_MS = 60000;
 
 // ---------------------------------------------------------------------------
-// Board-conditional cancel button wake pin
+// Cancel button wake pin (classic ESP32 / esp32dev)
 // ---------------------------------------------------------------------------
 #if defined(ARDUINO_ARCH_ESP32)
-#if defined(ARDUINO_XIAO_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32S3)
-constexpr gpio_num_t PIN_CANCEL_BTN_GPIO = GPIO_NUM_1;  // D0 on XIAO ESP32-S3
-#else
-constexpr gpio_num_t PIN_CANCEL_BTN_GPIO = GPIO_NUM_4;  // GPIO4 on classic ESP32
-#endif
+constexpr gpio_num_t PIN_CANCEL_BTN_GPIO = GPIO_NUM_4;  // GPIO4 on esp32dev
 #endif
 
 }  // namespace dc_power

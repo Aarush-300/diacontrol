@@ -27,6 +27,6 @@
 | `tree_depth3_hr_plus_activity` | 0.5357007214511393 | 0.030891523520024174 | 0.0315 | 1.157 |
 
 ## Limitations & Release Gate
-- Trained on Fitbit Ionic 1-min HR/steps and FreeStyle Libre 2 15-min CGM; transfer to XIAO MAX30102 + MPU6050 is unverified.
+- Trained on Fitbit Ionic 1-min HR/steps and FreeStyle Libre 2 15-min CGM; transfer to ESP32 MAX30102 + MPU6050 is unverified.
 - Does not measure blood glucose or replace CGM.
 - Autonomous medical escalation is disabled until clinical and hardware validation completes.

@@ -22,4 +22,4 @@
 - **Median Lead Time:** `600.0 s`
 
 ## Note
-- Requires live CGM input; **not** compatible with the CGM-free ESP32-S3 wristband standalone mode (`nocturnal_low_glucose_wrist_hr_time_v2`).
+- Requires live CGM input; **not** compatible with the CGM-free ESP32 wristband standalone mode (`nocturnal_low_glucose_wrist_hr_time_v2`).

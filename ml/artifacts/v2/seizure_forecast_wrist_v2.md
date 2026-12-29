@@ -29,6 +29,6 @@
 | `tree_depth3_hr_plus_activity` | 0.47412 | 0.000332 | 476 | 0 (0.0) | 0 (0.0) | 0.0 | 49590.85 |
 
 ## Limitations & Release Gate
-- Trained on Empatica E4 BVP-derived 1 Hz HR and 32 Hz ACC; transfer to XIAO MAX30102 + MPU6050 is unverified.
+- Trained on Empatica E4 BVP-derived 1 Hz HR and 32 Hz ACC; transfer to ESP32 MAX30102 + MPU6050 is unverified.
 - Short 1-3 minute forecast minus 30s cancel window and ~15s relay means caregiver arrival is after onset for <=45s lead times.
 - Autonomous medical escalation remains disabled until release-owner targets and clinical validation are met.
