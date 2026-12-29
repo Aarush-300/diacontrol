@@ -63,6 +63,21 @@ void CausalFeaturePipeline::push_1s_sample(const OneSecSample& sample) {
     }
 }
 
+void CausalFeaturePipeline::push_gap_seconds(uint32_t gap_sec) {
+    // Clamp to the longest retained horizon (60 min) so long sleeps cannot spin unnecessarily.
+    const uint32_t max_gap = static_cast<uint32_t>(MIN_RING_LEN * 60);
+    const uint32_t n = (gap_sec > max_gap) ? max_gap : gap_sec;
+    OneSecSample missing{};
+    missing.hr_bpm = NAN;
+    missing.acc_enmo_g = NAN;
+    missing.quality_flags = static_cast<uint8_t>(dc_protocol::SensorQualityFlags::MISSING_SAMPLES);
+    missing.hr_valid = false;
+    missing.acc_valid = false;
+    for (uint32_t i = 0; i < n; ++i) {
+        push_1s_sample(missing);
+    }
+}
+
 static void window_stats(
     int count_sec,
     const OneSecSample* ring,

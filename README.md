@@ -5,14 +5,44 @@ Research prototype implementing the Seeed Studio XIAO ESP32-S3 wearable, BLE 5.0
 
 ## Repository Structure
 - `protocol/` — Single-source-of-truth BLE v1 packet layout, state machine, feature schemas, OpenAPI 3.1 spec, and `codegen.py`.
-- `firmware/` — PlatformIO C++ firmware for `seeed_xiao_esp32s3` (50 Hz MPU6050 + MAX30102 acquisition, causal features, two model runners, 30s monotonic cancel window, NVS journal, encrypted BLE GATT peripheral, USB diagnostics) + host unit tests.
+- `firmware/` — PlatformIO C++ firmware for **`seeed_xiao_esp32s3`** (`D0`/`GPIO1`) and **`esp32dev`** (`GPIO4`): duty-cycled 50 Hz MPU6050 + MAX30102 acquisition (`500 ms` warm-up discard → `5 s` burst → `20 s` sleep), `80 MHz` CPU scaling, `400 kHz` I²C enforced post-init/post-wake, direct-I²C **DRV2605** haptic driver (`0x5A`, ERM/LRA selectable) with unbypassable `30,500 ms` monotonic watchdog, `WIFI_OFF` boot policy with on-demand nocturnal emergency fallback, relaxed `100–200 ms` BLE intervals, coexistence-safe two-path sleep manager, NVS journal, USB diagnostics, and host unit tests.
 - `android/` — Native Kotlin Jetpack Compose + Room + WorkManager + CompanionDeviceManager + Keystore app with bounded 8s incident location capture and release signing config.
 - `backend/` — FastAPI server, SQLAlchemy 2.0 + Alembic migrations, transactional outbox worker, FCM/Twilio SMS/WhatsApp/Home Webhook adapters, callback signature verification, and pytest integration suite.
 - `ml/` — Dataset verification/acquisition manifests, participant-aware causal parsers, training & baseline comparisons, signed artifact exports, and model cards.
 - `ops/` — Docker Compose, backend Dockerfile, `.env.example` template.
-- `docs/` — Wiring & power assembly, deployment & provider provisioning, and clinical/regulatory release gate documentation.
+- `docs/` — Wiring & low-power assembly, deployment & provider provisioning, and clinical/regulatory release gate documentation.
 
 > **Release Policy:** Autonomous patient-facing medical alerts are **disabled by default** (`DISABLED_UNVALIDATED_OFFLINE_ONLY` / `RELEASE_AUTONOMOUS_MEDICAL_ALERTS_ENABLED=false`) until clinical and hardware verification is completed by the release owner. See [docs/CLINICAL_RELEASE_AND_LIMITATIONS.md](docs/CLINICAL_RELEASE_AND_LIMITATIONS.md).
+
+## Build the Low-Power Wearable Firmware
+
+Targets both **Seeed Studio XIAO ESP32-S3** (`seeed_xiao_esp32s3`, default) and classic **ESP32 DevKit** (`esp32dev`) via PlatformIO (`espressif32@6.5.0`, Arduino framework). Constants live in [firmware/include/power_config.h](firmware/include/power_config.h) and pin maps in [firmware/include/board_config.h](firmware/include/board_config.h).
+
+```powershell
+# Default ERM haptic build (DRV2605 @ 0x5A, ROM library 1)
+pio run -d firmware -e seeed_xiao_esp32s3
+pio run -d firmware -e esp32dev
+
+# Optional build flags via PLATFORMIO_BUILD_FLAGS:
+#   -DDRV2605_USE_LRA=1                 LRA actuator & ROM library 6
+#   -DUSE_LEGACY_MOSFET_HAPTIC          Re-enable legacy MOSFET drive on D1 / GPIO2
+#   -DDIACONTROL_DISABLE_LIGHT_SLEEP    Keep USB-CDC serial alive during bench debug
+```
+
+| Parameter | Configured Value |
+| :--- | :--- |
+| Duty Cycle | `500 ms` warm-up discard → `5,000 ms` @ `50 Hz` burst (250 clean samples) → `20,000 ms` sleep (configurable `15–30 s`) |
+| CPU / I²C Clocks | `80 MHz` active CPU · `400 kHz` I²C (`ensure_fast_i2c()` called after MPU6050, MAX30102 & DRV2605 `.begin()` and post-wake) |
+| Sensors | MAX30102 LED PA `0x1F` (~6.2–6.4 mA), shutdown + FIFO clear on sleep/wake; MPU6050 SLEEP bit (`0x40`) + `40 ms` wake settle |
+| Haptics & Watchdog | Direct-`Wire` DRV2605 (`0x5A`), standby (`MODE=0x40`) when idle/sleeping, unbypassable `30,500 ms` monotonic (`esp_timer_get_time()`) hard watchdog |
+| Cancel Button Wake | `D0`/`GPIO1` (XIAO ESP32-S3) or `GPIO4` (ESP32 DevKit), `INPUT_PULLUP` active LOW, `IRAM_ATTR` falling-edge ISR + `GPIO_INTR_LOW_LEVEL` Light Sleep wake |
+| BLE & Wi-Fi | Advertising `100–200 ms` (`160–320`), conn `100–200 ms` (`80–160`, `5 s` timeout); capabilities notify on change/burst; `WiFi.mode(WIFI_OFF)` at boot, `EmergencyWifiFallback` only on unacknowledged nocturnal emergency |
+
+**Implementation notes & caveats:**
+- **Zero external sensor deps:** DRV2605, MPU6050, and MAX30102 all use direct `Wire.h` register drivers (avoiding external registry downloads and `Adafruit_BusIO` resets back to `100 kHz`).
+- **Auto-PM & BLE coexistence:** Disconnected mode pauses advertising and enters `esp_light_sleep_start()`. BLE-connected mode blocks on `ulTaskNotifyTake()` so links never drop; automatic CPU Light Sleep during active BLE requires `CONFIG_PM_ENABLE=y` and `CONFIG_FREERTOS_USE_TICKLESS_IDLE=y` (template in [firmware/sdkconfig.defaults](firmware/sdkconfig.defaults); precompiled Arduino-ESP32 `espressif32@6.5.0` ships with `CONFIG_PM_ENABLE` disabled, and emits a `#pragma message` at compile time).
+- **Duty-cycled feature honesty:** Slept intervals are logged into `CausalFeaturePipeline` via `push_gap_seconds()` as explicit `MISSING_SAMPLES` rather than compressing elapsed wall time. Continuous wrist models keep their `0.70`/`0.65` coverage gates (`UNAVAILABLE` when duty-cycled below threshold) and PPG DC-blocker/peak state resets on every wake.
+- **Verified builds & tests (offline):** `seeed_xiao_esp32s3` ERM & LRA (`RAM 23.9%`, `Flash 39.2%`), `esp32dev` (`RAM 21.4%`, `Flash 79.0%`), zero warnings in project source files; Android `BandBleService.kt` confirmed free of `CONNECTION_PRIORITY_HIGH`. Host C++ unit tests (`test_fsm_and_features`, `test_ble_provisioning`) and `python -m pytest -q backend/tests ml/tests` (`23 passed, 2 skipped`) pass. Physical hardware bench tests (current trace, PPG waveform, <50 ms wake, BLE soak, watchdog/Wi-Fi fallback) remain pending in [docs/HARDWARE_WIRING_AND_POWER.md](docs/HARDWARE_WIRING_AND_POWER.md).
 
 ## Train the Bristol models
 

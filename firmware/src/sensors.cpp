@@ -1,5 +1,6 @@
 #include "sensors.h"
 #include "board_config.h"
+#include "power_config.h"
 #include "protocol_v1.h"
 #include <Arduino.h>
 #include <Wire.h>
@@ -15,9 +16,10 @@ constexpr uint8_t MPU_REG_CONFIG = 0x1A;
 constexpr uint8_t MPU_REG_ACCEL_CONFIG = 0x1C;
 constexpr uint8_t MPU_REG_ACCEL_XOUT_H = 0x3B;
 constexpr uint8_t MPU_REG_WHO_AM_I = 0x75;
+constexpr uint8_t MPU_PWR_SLEEP = 0x40;      // Bit 6: low-power sleep
+constexpr uint8_t MPU_PWR_PLL_X = 0x01;      // Wake, PLL X gyro clock
 
 // MAX30102 registers
-constexpr uint8_t MAX_REG_INT_STAT_1 = 0x00;
 constexpr uint8_t MAX_REG_FIFO_WR_PTR = 0x04;
 constexpr uint8_t MAX_REG_OVF_COUNTER = 0x05;
 constexpr uint8_t MAX_REG_FIFO_RD_PTR = 0x06;
@@ -28,6 +30,8 @@ constexpr uint8_t MAX_REG_SPO2_CONFIG = 0x0A;
 constexpr uint8_t MAX_REG_LED1_PA = 0x0C;
 constexpr uint8_t MAX_REG_LED2_PA = 0x0D;
 constexpr uint8_t MAX_REG_PART_ID = 0xFF;
+constexpr uint8_t MAX_MODE_SPO2 = 0x03;      // Red + IR
+constexpr uint8_t MAX_MODE_SHDN = 0x80;      // Bit 7: power-down
 
 bool i2c_write_reg(uint8_t addr, uint8_t reg, uint8_t val) {
     Wire.beginTransmission(addr);
@@ -53,8 +57,12 @@ bool i2c_read_bytes(uint8_t addr, uint8_t reg, uint8_t* buf, size_t len) {
 }
 }  // namespace
 
+void HardwareSensors::ensure_fast_i2c() const {
+    Wire.setClock(dc_power::I2C_FAST_CLOCK_HZ);
+}
+
 bool HardwareSensors::begin() {
-    Wire.begin(dc_board::PIN_I2C_SDA, dc_board::PIN_I2C_SCL, dc_board::I2C_CLOCK_HZ);
+    Wire.begin(dc_board::PIN_I2C_SDA, dc_board::PIN_I2C_SCL, dc_power::I2C_FAST_CLOCK_HZ);
     Wire.setTimeOut(20);
 
     status_ = SensorStatus{};
@@ -65,12 +73,80 @@ bool HardwareSensors::begin() {
         status_.mpu6050_ready = init_mpu6050(dc_board::MPU6050_ADDR_ALT);
         status_.mpu6050_addr = dc_board::MPU6050_ADDR_ALT;
     }
+    imu_awake_ = status_.mpu6050_ready;
 
     status_.max30102_ready = init_max30102();
     if (status_.max30102_ready) {
         status_.max30102_addr = dc_board::MAX30102_ADDR;
     }
+    ppg_awake_ = status_.max30102_ready;
+    status_.sensors_sleeping = false;
+    reset_optical_tracker();
     return status_.mpu6050_ready && status_.max30102_ready;
+}
+
+void HardwareSensors::clear_max30102_fifo() {
+    if (!status_.max30102_ready) return;
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_FIFO_WR_PTR, 0x00);
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_OVF_COUNTER, 0x00);
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_FIFO_RD_PTR, 0x00);
+}
+
+void HardwareSensors::ppg_sleep() {
+    if (!status_.max30102_ready) return;
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_MODE_CONFIG, MAX_MODE_SHDN | MAX_MODE_SPO2);
+    ppg_awake_ = false;
+}
+
+void HardwareSensors::ppg_wake() {
+    if (!status_.max30102_ready) return;
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_MODE_CONFIG, MAX_MODE_SPO2);
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_LED1_PA, dc_power::MAX30102_LED_BRIGHTNESS);
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_LED2_PA, dc_power::MAX30102_LED_BRIGHTNESS);
+    clear_max30102_fifo();
+    ppg_awake_ = true;
+}
+
+void HardwareSensors::imu_sleep() {
+    if (!status_.mpu6050_ready) return;
+    i2c_write_reg(status_.mpu6050_addr, MPU_REG_PWR_MGMT_1, MPU_PWR_SLEEP);
+    imu_awake_ = false;
+}
+
+void HardwareSensors::imu_wake(uint64_t now_mono_ms) {
+    if (!status_.mpu6050_ready) return;
+    i2c_write_reg(status_.mpu6050_addr, MPU_REG_PWR_MGMT_1, MPU_PWR_PLL_X);
+    imu_wake_ms_ = now_mono_ms;
+    imu_awake_ = true;
+}
+
+void HardwareSensors::reset_optical_tracker() {
+    dc_ir_ = 0.0f;
+    prev_ac_ = 0.0f;
+    prev2_ac_ = 0.0f;
+    sample_idx_ = 0;
+    last_peak_idx_ = 0;
+    prev_slope_pos_ = false;
+    last_valid_beat_ms_ = 0;
+    acc_enmo_sum_ = 0.0f;
+    acc_cnt_ = 0;
+    hr_sum_1s_ = 0.0f;
+    hr_cnt_1s_ = 0;
+    sec_quality_flags_ = 0;
+}
+
+void HardwareSensors::enter_sleep() {
+    ppg_sleep();
+    imu_sleep();
+    status_.sensors_sleeping = true;
+}
+
+void HardwareSensors::exit_sleep(uint64_t now_mono_ms) {
+    ensure_fast_i2c();
+    imu_wake(now_mono_ms);
+    ppg_wake();
+    reset_optical_tracker();
+    status_.sensors_sleeping = false;
 }
 
 bool HardwareSensors::probe_mpu6050(uint8_t addr) {
@@ -82,8 +158,8 @@ bool HardwareSensors::probe_mpu6050(uint8_t addr) {
 }
 
 bool HardwareSensors::init_mpu6050(uint8_t addr) {
-    if (!i2c_write_reg(addr, MPU_REG_PWR_MGMT_1, 0x01)) return false;  // PLL X gyro clock, wake
-    delay(10);
+    if (!i2c_write_reg(addr, MPU_REG_PWR_MGMT_1, MPU_PWR_PLL_X)) return false;
+    delay(dc_power::MPU6050_WAKE_SETTLE_MS);
     if (!i2c_write_reg(addr, MPU_REG_SMPLRT_DIV, 19)) return false;    // 1kHz / (1 + 19) = 50 Hz
     if (!i2c_write_reg(addr, MPU_REG_CONFIG, 0x03)) return false;      // ~44 Hz DLPF
     if (!i2c_write_reg(addr, MPU_REG_ACCEL_CONFIG, 0x00)) return false;// +/- 2g (16384 LSB/g)
@@ -118,12 +194,12 @@ bool HardwareSensors::init_max30102() {
     // Sample avg=4 (0x40), rollover enabled (0x10), almost-full=17 (0x0F) -> 0x5F
     i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_FIFO_CONFIG, 0x5F);
     // SpO2 mode (Red + IR): 0x03
-    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_MODE_CONFIG, 0x03);
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_MODE_CONFIG, MAX_MODE_SPO2);
     // ADC range 4096nA (0x20), 200Hz internal -> 50Hz after 4x avg (0x08), 411us PW (0x03) -> 0x2B
     i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_SPO2_CONFIG, 0x2B);
-    // Moderate LED current (~7mA) to minimize skin heating and battery draw
-    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_LED1_PA, 0x24);
-    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_LED2_PA, 0x24);
+    // Low-power LED current (0x1F, ~6.2-6.4 mA) on both Red and IR channels
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_LED1_PA, dc_power::MAX30102_LED_BRIGHTNESS);
+    i2c_write_reg(dc_board::MAX30102_ADDR, MAX_REG_LED2_PA, dc_power::MAX30102_LED_BRIGHTNESS);
     return true;
 }
 
@@ -155,21 +231,33 @@ bool HardwareSensors::read_max30102_sample(uint32_t& ir, uint32_t& red, bool& fi
     return true;
 }
 
-void HardwareSensors::poll_50hz(bool motor_active) {
+void HardwareSensors::poll_50hz(bool motor_active, bool discard_sample, uint64_t now_mono_ms) {
+    if (discard_sample) {
+        // Drain settling samples from MAX30102 FIFO without feeding trackers or accumulators.
+        if (status_.max30102_ready && ppg_awake_) {
+            uint32_t ir = 0, red = 0;
+            bool ovf = false;
+            (void)read_max30102_sample(ir, red, ovf);
+        }
+        return;
+    }
+
     ++sample_idx_;
-    float enmo_g = NAN;
-    if (status_.mpu6050_ready) {
-        float ax, ay, az;
-        if (read_mpu6050_accel_g(ax, ay, az)) {
-            float vm = sqrtf(ax * ax + ay * ay + az * az);
-            enmo_g = fabsf(vm - 1.0f);
-            acc_enmo_sum_ += enmo_g;
-            ++acc_cnt_;
-            if (enmo_g > 1.25f) {
-                sec_quality_flags_ |= static_cast<uint8_t>(dc_protocol::SensorQualityFlags::EXCESSIVE_MOTION);
+    if (status_.mpu6050_ready && imu_awake_) {
+        bool settled = (imu_wake_ms_ == 0) || (now_mono_ms >= imu_wake_ms_ + dc_power::MPU6050_WAKE_SETTLE_MS);
+        if (settled) {
+            float ax, ay, az;
+            if (read_mpu6050_accel_g(ax, ay, az)) {
+                float vm = sqrtf(ax * ax + ay * ay + az * az);
+                float enmo_g = fabsf(vm - 1.0f);
+                acc_enmo_sum_ += enmo_g;
+                ++acc_cnt_;
+                if (enmo_g > 1.25f) {
+                    sec_quality_flags_ |= static_cast<uint8_t>(dc_protocol::SensorQualityFlags::EXCESSIVE_MOTION);
+                }
+            } else {
+                sec_quality_flags_ |= static_cast<uint8_t>(dc_protocol::SensorQualityFlags::SENSOR_OFFLINE);
             }
-        } else {
-            sec_quality_flags_ |= static_cast<uint8_t>(dc_protocol::SensorQualityFlags::SENSOR_OFFLINE);
         }
     } else {
         sec_quality_flags_ |= static_cast<uint8_t>(dc_protocol::SensorQualityFlags::SENSOR_OFFLINE);
@@ -180,7 +268,7 @@ void HardwareSensors::poll_50hz(bool motor_active) {
         return;
     }
 
-    if (!status_.max30102_ready) {
+    if (!status_.max30102_ready || !ppg_awake_) {
         sec_quality_flags_ |= static_cast<uint8_t>(dc_protocol::SensorQualityFlags::SENSOR_OFFLINE);
         return;
     }
@@ -216,7 +304,7 @@ void HardwareSensors::poll_50hz(bool motor_active) {
                     hr_sum_1s_ += bpm;
                     ++hr_cnt_1s_;
                     status_.last_hr_bpm = bpm;
-                    last_valid_beat_ms_ = millis();
+                    last_valid_beat_ms_ = now_mono_ms;
                 }
             }
             last_peak_idx_ = sample_idx_;
@@ -227,9 +315,8 @@ void HardwareSensors::poll_50hz(bool motor_active) {
     }
 }
 
-dc_features::OneSecSample HardwareSensors::flush_1s_sample() {
+dc_features::OneSecSample HardwareSensors::flush_1s_sample(uint64_t now_mono_ms) {
     dc_features::OneSecSample s{};
-    uint32_t now_ms = millis();
     if (acc_cnt_ > 0) {
         s.acc_enmo_g = acc_enmo_sum_ / static_cast<float>(acc_cnt_);
         s.acc_valid = true;
@@ -242,7 +329,8 @@ dc_features::OneSecSample HardwareSensors::flush_1s_sample() {
     if (hr_cnt_1s_ > 0) {
         s.hr_bpm = hr_sum_1s_ / static_cast<float>(hr_cnt_1s_);
         s.hr_valid = true;
-    } else if (last_valid_beat_ms_ > 0 && (now_ms - last_valid_beat_ms_) < 2500U && sec_quality_flags_ == 0) {
+    } else if (last_valid_beat_ms_ > 0 && now_mono_ms >= last_valid_beat_ms_ &&
+               (now_mono_ms - last_valid_beat_ms_) < 2500ULL && sec_quality_flags_ == 0) {
         s.hr_bpm = status_.last_hr_bpm;
         s.hr_valid = true;
     } else {

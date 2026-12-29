@@ -33,6 +33,10 @@ public:
     // Push one 1-second aggregate (reduced from 50 Hz IMU + PPG acquisition).
     void push_1s_sample(const OneSecSample& sample);
 
+    // Record elapsed sleep gap as explicit MISSING_SAMPLES so wall-time windows remain honest
+    // under duty-cycled sensing (never compresses sleeping intervals into fake continuous minutes).
+    void push_gap_seconds(uint32_t gap_sec);
+
     // Compute 13 causal seizure features using trailing 1/5/15 min windows.
     // Returns false if coverage < 0.70 or required quality checks fail -> UNAVAILABLE.
     bool compute_seizure_features(float out_features[13], uint8_t& out_quality_flags) const;

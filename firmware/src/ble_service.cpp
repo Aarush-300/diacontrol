@@ -1,4 +1,5 @@
 #include "ble_service.h"
+#include "power_config.h"
 #include <Arduino.h>
 #include <BLEDevice.h>
 #include <BLEServer.h>
@@ -6,7 +7,9 @@
 #include <BLE2902.h>
 #include <BLESecurity.h>
 #include <esp_system.h>
+#include <esp_timer.h>
 #include <mbedtls/md.h>
+#include <math.h>
 #include <string.h>
 
 namespace dc_ble {
@@ -19,11 +22,31 @@ BLECharacteristic* g_char_rec = nullptr;
 BLECharacteristic* g_char_prov = nullptr;
 BandBleServer* g_instance = nullptr;
 
+uint64_t monotonic_ms() {
+    return static_cast<uint64_t>(esp_timer_get_time() / 1000LL);
+}
+
 class ServerCb : public BLEServerCallbacks {
     void onConnect(BLEServer* server) override {
         if (g_instance) g_instance->on_connect_event();
+        (void)server;
+    }
+    void onConnect(BLEServer* server, esp_ble_gatts_cb_param_t* param) override {
+        if (g_instance) g_instance->on_connect_event();
+        // Negotiate 100-200 ms connection interval with 5 s supervision timeout
+        // to preserve battery while avoiding link drops across sleep cycles.
+        if (server && param) {
+            server->updateConnParams(
+                param->connect.remote_bda,
+                dc_power::BLE_CONN_INTERVAL_MIN,
+                dc_power::BLE_CONN_INTERVAL_MAX,
+                dc_power::BLE_CONN_LATENCY,
+                dc_power::BLE_CONN_SUP_TIMEOUT
+            );
+        }
     }
     void onDisconnect(BLEServer* server) override {
+        (void)server;
         if (g_instance) g_instance->on_disconnect_event();
         BLEDevice::startAdvertising();
     }
@@ -119,15 +142,34 @@ bool BandBleServer::begin(dc_storage::NvsJournal* journal, dc_fsm::IncidentContr
     svc->start();
 
     // Advertising contains ONLY device prefix + private service UUID (zero medical details).
+    // Relaxed intervals: 100-200 ms advertising (160-320 * 0.625 ms) and
+    // 100-200 ms preferred connection interval (80-160 * 1.25 ms).
     BLEAdvertising* adv = BLEDevice::getAdvertising();
     adv->addServiceUUID(dc_protocol::SERVICE_UUID);
     adv->setScanResponse(true);
-    adv->setMinPreferred(0x06);
-    adv->setMaxPreferred(0x12);
+    adv->setMinInterval(dc_power::BLE_ADV_INTERVAL_MIN);
+    adv->setMaxInterval(dc_power::BLE_ADV_INTERVAL_MAX);
+    adv->setMinPreferred(dc_power::BLE_CONN_INTERVAL_MIN);
+    adv->setMaxPreferred(dc_power::BLE_CONN_INTERVAL_MAX);
     BLEDevice::startAdvertising();
+    advertising_active_ = true;
 
     refresh_challenge();
     return true;
+}
+
+void BandBleServer::pause_advertising() {
+    if (!client_connected_ && advertising_active_) {
+        BLEDevice::stopAdvertising();
+        advertising_active_ = false;
+    }
+}
+
+void BandBleServer::resume_advertising() {
+    if (!client_connected_ && !advertising_active_) {
+        BLEDevice::startAdvertising();
+        advertising_active_ = true;
+    }
 }
 
 void BandBleServer::refresh_challenge() {
@@ -143,12 +185,14 @@ void BandBleServer::refresh_challenge() {
 
 void BandBleServer::on_connect_event() {
     client_connected_ = true;
+    advertising_active_ = false;
     retry_backoff_ms_ = 2000;
     refresh_challenge();
 }
 
 void BandBleServer::on_disconnect_event() {
     client_connected_ = false;
+    advertising_active_ = true;  // ServerCb::onDisconnect restarts advertising
     uint8_t nonce[16];
     esp_fill_random(nonce, sizeof(nonce));
     if (prov_handler_) {
@@ -182,18 +226,17 @@ void BandBleServer::emit_provisioning_result(uint8_t for_op, dc_protocol::Provis
 
 void BandBleServer::on_provisioning_write(const uint8_t* data, size_t len) {
     if (!prov_handler_) return;
-    auto out = prov_handler_->handle_write(data, len, millis());
+    uint64_t now_ms = monotonic_ms();
+    auto out = prov_handler_->handle_write(data, len, now_ms);
     if (out.rotate_nonce) {
         uint8_t nonce[16];
         esp_fill_random(nonce, sizeof(nonce));
-        bool was_auth = prov_handler_->is_authenticated();
         prov_handler_->reset_session(nonce);
-        (void)was_auth;
     }
     if (out.sync_time_requested) {
         time_state_.synced = (out.sync_unix_sec > 1700000000ULL);
         time_state_.base_unix_sec = static_cast<uint32_t>(out.sync_unix_sec);
-        time_state_.base_mono_ms = millis();
+        time_state_.base_mono_ms = now_ms;
         time_state_.tz_offset_min = out.sync_tz_offset_min;
         time_state_.overnight_start_min = out.sync_ov_start_min;
         time_state_.overnight_end_min = out.sync_ov_end_min;
@@ -222,15 +265,18 @@ void BandBleServer::on_receipt_write(const uint8_t* data, size_t len) {
 void BandBleServer::update_capabilities_and_notify(
     const dc_sensors::SensorStatus& sensor_status,
     uint8_t battery_pct,
+    bool haptic_ready,
     bool seizure_enabled,
     bool hypo_enabled,
-    bool autonomous_escalation_enabled
+    bool autonomous_escalation_enabled,
+    uint64_t now_mono_ms,
+    bool force_notify
 ) {
     if (!g_char_cap) return;
     uint8_t cap_flags = 0;
     if (sensor_status.mpu6050_ready) cap_flags |= static_cast<uint8_t>(dc_protocol::CapabilityFlags::IMU_READY);
     if (sensor_status.max30102_ready) cap_flags |= static_cast<uint8_t>(dc_protocol::CapabilityFlags::PPG_READY);
-    cap_flags |= static_cast<uint8_t>(dc_protocol::CapabilityFlags::MOTOR_READY);
+    if (haptic_ready) cap_flags |= static_cast<uint8_t>(dc_protocol::CapabilityFlags::MOTOR_READY);
     cap_flags |= static_cast<uint8_t>(dc_protocol::CapabilityFlags::BUTTON_READY);
     if (battery_pct != 0xFF) cap_flags |= static_cast<uint8_t>(dc_protocol::CapabilityFlags::BATTERY_TELEMETRY_PRESENT);
     if (seizure_enabled) cap_flags |= static_cast<uint8_t>(dc_protocol::CapabilityFlags::SEIZURE_MODEL_ENABLED);
@@ -246,7 +292,7 @@ void BandBleServer::update_capabilities_and_notify(
     payload[5] = fsm_->is_warning_active() ? 1 : 0;
     payload[6] = fsm_->is_queue_degraded() ? 1 : 0;
     payload[7] = time_state_.synced ? 1 : 0;
-    uint32_t now_u = time_state_.current_unix_sec(millis());
+    uint32_t now_u = time_state_.current_unix_sec(now_mono_ms);
     memcpy(payload + 8, &now_u, 4);
     uint16_t hr_x10 = isnan(sensor_status.last_hr_bpm) ? 0 : static_cast<uint16_t>(sensor_status.last_hr_bpm * 10.0f);
     memcpy(payload + 12, &hr_x10, 2);
@@ -254,9 +300,19 @@ void BandBleServer::update_capabilities_and_notify(
     memcpy(payload + 14, dc_protocol::SEIZURE_SCHEMA_HASH, 8);
     memcpy(payload + 22, dc_protocol::HYPO_SCHEMA_HASH, 8);
 
+    // Compare meaningful fields (skip bytes 8..11 timestamp) to avoid redundant BLE notifications
+    bool changed = !have_cap_snapshot_ ||
+                   memcmp(payload, last_cap_payload_, 8) != 0 ||
+                   memcmp(payload + 12, last_cap_payload_ + 12, 20) != 0;
+
     g_char_cap->setValue(payload, sizeof(payload));
-    if (client_connected_) {
+    if (client_connected_ && (changed || force_notify)) {
         g_char_cap->notify();
+        memcpy(last_cap_payload_, payload, sizeof(payload));
+        have_cap_snapshot_ = true;
+    } else if (!have_cap_snapshot_) {
+        memcpy(last_cap_payload_, payload, sizeof(payload));
+        have_cap_snapshot_ = true;
     }
 }
 
